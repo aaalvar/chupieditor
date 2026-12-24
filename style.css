@@ -101,6 +101,18 @@ p{margin:.5em 0}
 .captura img:hover{transform:rotate(0) scale(1.02)}
 .captura figcaption{color:var(--muted);font-size:.92rem;margin-top:12px}
 figure{margin:0}
+.hero-dos{margin-top:10px}
+.hero-dos h1{font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.15;margin:.2em 0 .4em;letter-spacing:-.02em}
+.hero-dos .hero-texto p{color:var(--muted);font-size:1.12rem}
+@media(max-width:760px){.hero-dos .hero-texto{text-align:center}}
+.captura.gira-derecha img{transform:rotate(1.2deg)}
+.captura.gira-derecha img:hover{transform:rotate(0) scale(1.02)}
+.capturas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px 26px;margin-top:26px}
+.capturas .captura img{max-width:min(260px,80vw)}
+.capturas .captura:nth-child(2) img{transform:rotate(1.2deg)}
+.capturas .captura:nth-child(2) img:hover{transform:rotate(0) scale(1.02)}
+.capturas .captura:nth-child(3) img{transform:rotate(-.6deg)}
+.capturas .captura:nth-child(3) img:hover{transform:rotate(0) scale(1.02)}
 
 ul.lista{list-style:none;padding:0;margin:14px 0}
 ul.lista li{padding:9px 0 9px 34px;position:relative;border-bottom:2px dashed #EBDCC4}
