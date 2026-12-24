@@ -701,7 +701,7 @@ canvas#preview{
   max-width:100%;max-height:100%;width:auto;height:auto;display:block;
   border-radius:6px;box-shadow:0 18px 44px rgba(84,55,32,.28);background:#fffdf7;
 }
-body.no-photo .canvas-wrap{display:none}
+body.no-photo .canvas-wrap,body.no-photo canvas#preview{display:none!important}
 .dropzone{
   width:min(780px,100%);height:auto;max-height:100%;min-height:min(620px,100%);
   margin:auto;border:3px dashed #DCC7A6;border-radius:28px;
@@ -1091,7 +1091,7 @@ body.simple .controls>.actions:not(.expert-only){margin-top:auto}
   body.pagina-editor nav.paginas{justify-content:center;margin-top:16px}
   .editor-cabecera{display:block;text-align:center;padding:18px 0 16px}
   .editor-cabecera p{margin:.45rem auto 0}
-  main.editor-main,body.simple main.editor-main{
+  main.editor-main,body.simple main.editor-main,body.no-photo.expert main.editor-main{
     grid-template-columns:minmax(0,1fr);height:auto;min-height:0;gap:18px;
   }
   .stage{min-height:62dvh}
@@ -1104,7 +1104,8 @@ body.simple .controls>.actions:not(.expert-only){margin-top:auto}
 @media (max-width:560px){
   body.pagina-editor .wrap{padding:0 12px 36px}
   body.pagina-editor .marca{font-size:1.75rem}
-  body.pagina-editor nav.paginas .btn{padding:8px 12px}
+  body.pagina-editor nav.paginas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.pagina-editor nav.paginas .btn{padding:8px 12px;min-width:0;justify-content:center}
   .stage{padding:12px;border-radius:24px}
   .controls{padding:12px;border-radius:24px}
   .dropzone{padding:20px 14px;min-height:0}
@@ -1175,11 +1176,10 @@ try{
       <h1>Sube una foto</h1>
       <p>Se revela al momento como una desechable: grano, flash quemado, marco negro y fecha naranja. Arrastra una o varias fotos, pégalas con Ctrl+V o elige desde tu ordenador.</p>
       <span class="drop-cta">Elegir foto</span>
-      <button class="example-photo above-cover" id="btn-demo" type="button" aria-label="Probar con la foto de ejemplo del gato durmiendo">
-        <img src="img/ejemplo-gato.jpg" alt="Gato durmiendo" width="1920" height="870">
-        <span>🐱 Probar con el gato de ejemplo</span>
+      <button class="example-photo above-cover" id="btn-demo" type="button" aria-label="¿No tienes foto? ¡Prueba con Polo!">
+        <img src="img/ejemplo-gato.jpg" alt="Polo durmiendo" width="1920" height="870">
+        <span>¿No tienes foto? ¡Prueba con Polo!</span>
       </button>
-      <button class="drop-demo above-cover" id="btn-expert-drop" type="button" style="text-decoration:none">Experto</button>
       <button class="drop-demo above-cover" id="btn-visor-drop" type="button" style="text-decoration:none">🖼 Ver mis fotos</button>
       <input class="file-cover" type="file" id="file-input" accept="image/*" multiple aria-label="Elegir foto">
     </div>
@@ -2918,8 +2918,6 @@ function setExpert(on,announce){
   var btn=$("#btn-expert");
   btn.textContent=expert?"Simple":"Experto";
   btn.setAttribute("aria-pressed",expert?"true":"false");
-  var drop=$("#btn-expert-drop");
-  if(drop)drop.textContent=expert?"Simple":"Experto";
   var needRender=false;
   if(!expert&&state.compareSplit<100){
     state.compareSplit=100;setSlider("compareSplit",100);needRender=true;
@@ -3040,9 +3038,6 @@ $("#btn-leak-shuffle").addEventListener("click",function(){
 $("#btn-settings").addEventListener("click",function(){toggleSheet()});
 $("#btn-expert").addEventListener("click",function(){setExpert(!expert,true)});
 
-$("#btn-expert-drop").addEventListener("click",function(e){
-  e.stopPropagation();setExpert(!expert,true);
-});
 function rotate90(){state.rotation=(state.rotation+90)%360;pushUndo();renderPreview(false)}
 $("#btn-rotate").addEventListener("click",rotate90);
 $("#btn-rotate2").addEventListener("click",rotate90);
