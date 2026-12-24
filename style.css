@@ -21,15 +21,18 @@ a{color:inherit}
 header.top{padding:22px 0 8px;text-align:center}
 .marca{display:flex;align-items:center;justify-content:center;gap:10px}
 .logo-img{
-  width:48px;height:28px;flex:none;
-  object-fit:cover;object-position:center;background:#FFF;
-  border:1px solid #E7D8C4;border-radius:8px;
+  /* PNG transparente tal cual, sin borde ni fondo.
+     object-fit solo recorta el margen transparente de la imagen,
+     la cámara no se deforma ni se corta. */
+  width:104px;height:64px;flex:none;
+  object-fit:cover;object-position:center;
+  margin:0 -14px;
 }
 .logo{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin:0}
 .logo .dot{color:var(--red)}
 @media(max-width:480px){
   .marca{gap:8px}
-  .logo-img{width:42px;height:25px;border-radius:7px}
+  .logo-img{width:84px;height:52px;margin:0 -11px}
   .logo{font-size:1.75rem}
 }
 .tagline{color:var(--muted);margin:.35rem auto 0;max-width:560px;font-size:1.05rem}
