@@ -27,36 +27,23 @@
 </section>
 
 <section class="seccion">
-  <div class="nevera-zona">
-    <div class="nevera" role="group" aria-label="Nevera interactiva de Chupieditor">
-      <button type="button" class="zona congelador" data-zona="congelador">
-        <span class="escarcha">❄ En frío</span>
-        <span class="titulo-zona">🧊 El congelador</span>
-        <span class="pista">Tu carrete sin revelar</span>
-        <span class="tirador"></span>
-      </button>
-      <button type="button" class="zona" data-zona="puerta">
-        <span class="titulo-zona">🧲 La puerta</span>
-        <span class="pista">Tus fotos con imán y tu racha</span>
-        <span class="fotos-puerta">
-          <span class="polaroid"><span class="foto" style="display:block"></span></span>
-          <span class="polaroid"><span class="foto" style="display:block"></span></span>
-        </span>
-        <span class="iman-racha">🔥 Racha</span>
-        <span class="tirador"></span>
-      </button>
-      <button type="button" class="zona" data-zona="nota">
-        <span class="titulo-zona">📌 La nota</span>
-        <span class="nota-mini" style="display:block;margin-top:8px">Tu recap se está descongelando… 🧊</span>
-      </button>
-      <button type="button" class="zona" data-zona="interior" style="margin-bottom:0">
-        <span class="titulo-zona">🥚 El interior</span>
-        <span class="pista">Baldas, huevera y cajón con tus fotos</span>
-        <span class="baldas"><span class="balda"></span><span class="balda"></span><span class="balda"></span></span>
-      </button>
-    </div>
-    <div class="explicacion" aria-live="polite">
+  <div class="foto-interactiva-zona">
+    <figure class="foto-interactiva">
+      <img src="img/nevera.png" alt="Captura real de la nevera de Chupieditor, con el congelador arriba, las fotos pegadas en la puerta, la llama de la racha y el acceso a Mis fotos" width="1080" height="2207" decoding="async">
+      <button type="button" class="punto punto-congelador" data-zona="congelador" aria-label="Explicar el congelador" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Congelador</span></button>
+      <button type="button" class="punto punto-racha" data-zona="racha" aria-label="Explicar la racha" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Racha</span></button>
+      <button type="button" class="punto punto-puerta" data-zona="puerta" aria-label="Explicar la puerta con las fotos" aria-pressed="true"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">La puerta</span></button>
+      <button type="button" class="punto punto-interior" data-zona="interior" aria-label="Explicar el interior, Mis fotos" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Interior</span></button>
+      <figcaption>Toca un punto de la captura para ver qué hace cada parte.</figcaption>
+    </figure>
+    <div class="explicacion-foto" aria-live="polite">
       <div id="explicacion-cuerpo" class="cuerpo"></div>
+      <div class="selector-zonas" role="group" aria-label="Partes de la nevera">
+        <button type="button" data-zona="congelador">🧊 Congelador</button>
+        <button type="button" data-zona="puerta">🧲 Puerta</button>
+        <button type="button" data-zona="racha">🔥 Racha</button>
+        <button type="button" data-zona="interior">🥚 Interior</button>
+      </div>
     </div>
   </div>
 </section>
@@ -164,24 +151,35 @@
 (function(){
   var datos = {
     congelador: {emoji:"🧊", titulo:"El congelador: tu carrete",
-      texto:"Aquí vive el carrete de 27 fotos. Disparas sin ver, como con una desechable de verdad, y las fotos se quedan en frío hasta que terminas el carrete. Al revelarlo se descongela todo de golpe: la sorpresa forma parte del juego."},
+      texto:"La parte de arriba de la nevera es el congelador. Ahí vive el carrete de 27 fotos: disparas sin ver, como con una desechable de verdad, y las fotos se quedan en frío hasta que lo revelas. Al hacerlo se descongela todo de golpe; la sorpresa forma parte del juego."},
     puerta: {emoji:"🧲", titulo:"La puerta: tus fotos con imán",
-      texto:"Tus dos últimas fotos quedan pegadas en la puerta con su imán, para moverlas por el hueco grande de la nevera. Y junto a ellas, la llama de tu racha: una foto al día y sigue encendida."},
-    nota: {emoji:"📌", titulo:"La nota: tu recap",
-      texto:"En la nota de la nevera se prepara tu recap semanal y mensual, como un cubito de hielo que se va descongelando día a día. Cuando llega su día, se abre con tus mejores fotos del periodo."},
+      texto:"Tus fotos recientes quedan pegadas en la puerta con su imán y su fecha. Puedes arrastrarlas por el hueco grande y dejarlas como te guste, igual que en la nevera de casa. El calendario marca el día de hoy."},
+    racha: {emoji:"🔥", titulo:"La racha: una foto al día",
+      texto:"La llama de la esquina es tu racha. Una foto al día y sigue encendida; al hacer la de hoy, Chupieditor suma un día y lo celebra. También puedes llevarla en un widget en la pantalla de inicio."},
     interior: {emoji:"🥚", titulo:"El interior: Mis fotos",
-      texto:"Abre la nevera y dentro están todas tus fotos: en las baldas, en la huevera y en el cajón. Tu diario, tus favoritas y tus álbumes, ordenados como en casa."}
+      texto:"Desde «Mis fotos» abres la nevera por dentro: la huevera con tus favoritas, el diario del mes con una foto por día y tus álbumes. Todo guardado en tu móvil, sin cuenta y sin nube."}
   };
   var cuerpo = document.getElementById("explicacion-cuerpo");
-  var zonas = document.querySelectorAll(".zona");
+  var puntos = document.querySelectorAll(".foto-interactiva .punto");
+  var selectores = document.querySelectorAll(".selector-zonas button");
   function mostrar(clave){
     var d = datos[clave];
     if(!d) return;
-    zonas.forEach(function(z){ z.classList.toggle("activa", z.dataset.zona === clave); });
+    puntos.forEach(function(p){
+      var activa = p.dataset.zona === clave;
+      p.classList.toggle("activa", activa);
+      p.setAttribute("aria-pressed", activa ? "true" : "false");
+    });
+    selectores.forEach(function(b){
+      var activa = b.dataset.zona === clave;
+      b.classList.toggle("activa", activa);
+      b.setAttribute("aria-pressed", activa ? "true" : "false");
+    });
     cuerpo.innerHTML = '<span class="emoji">' + d.emoji + '</span><h3>' + d.titulo + '</h3><p>' + d.texto + '</p>';
     cuerpo.classList.remove("cuerpo"); void cuerpo.offsetWidth; cuerpo.classList.add("cuerpo");
   }
-  zonas.forEach(function(z){ z.addEventListener("click", function(){ mostrar(z.dataset.zona); }); });
+  puntos.forEach(function(p){ p.addEventListener("click", function(){ mostrar(p.dataset.zona); }); });
+  selectores.forEach(function(b){ b.addEventListener("click", function(){ mostrar(b.dataset.zona); }); });
   mostrar("puerta");
 })();
 </script>
