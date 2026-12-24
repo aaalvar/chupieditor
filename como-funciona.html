@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo funciona · Chupieditor</title>
+<meta name="description" content="Así funciona Chupieditor: la nevera, el congelador con tu carrete, la racha, el recap y los widgets. Toca cada parte de la nevera.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='18' y='6' width='64' height='88' rx='14' fill='%23F3E7D3' stroke='%23C93B4E' stroke-width='6'/%3E%3Ccircle cx='50' cy='34' r='11' fill='%23C93B4E'/%3E%3Ccircle cx='38' cy='66' r='8' fill='%233E6FB5'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <p class="logo">Chupieditor<span class="dot">.</span></p>
+  <p class="tagline">Tu cámara desechable en el móvil. Fotos con alma de carrete, guardadas en tu nevera.</p>
+  <nav class="paginas" aria-label="Páginas de Chupieditor"><a class="btn" href="index.html"><span class="iman" style="background:#C93B4E"></span>Inicio</a><a class="btn activo" href="como-funciona.html"><span class="iman" style="background:#3E6FB5"></span>Cómo funciona</a><a class="btn" href="compartir.html"><span class="iman" style="background:#E3A72F"></span>Compartir</a><a class="btn" href="versiones.html"><span class="iman" style="background:#4E8A5A"></span>Versiones</a><a class="btn" href="descargar.html"><span class="iman" style="background:#B83A5E"></span>Descargar</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <h1>Todo pasa en la nevera</h1>
+  <p>Chupieditor se organiza como la nevera de casa. Toca cada parte y te contamos qué hace.</p>
+</section>
+
+<section class="seccion">
+  <div class="nevera-zona">
+    <div class="nevera" role="group" aria-label="Nevera interactiva de Chupieditor">
+      <button type="button" class="zona congelador" data-zona="congelador">
+        <span class="escarcha">❄ En frío</span>
+        <span class="titulo-zona">🧊 El congelador</span>
+        <span class="pista">Tu carrete sin revelar</span>
+        <span class="tirador"></span>
+      </button>
+      <button type="button" class="zona" data-zona="puerta">
+        <span class="titulo-zona">🧲 La puerta</span>
+        <span class="pista">Tus fotos con imán y tu racha</span>
+        <span class="fotos-puerta">
+          <span class="polaroid"><span class="foto" style="display:block"></span></span>
+          <span class="polaroid"><span class="foto" style="display:block"></span></span>
+        </span>
+        <span class="iman-racha">🔥 Racha</span>
+        <span class="tirador"></span>
+      </button>
+      <button type="button" class="zona" data-zona="nota">
+        <span class="titulo-zona">📌 La nota</span>
+        <span class="nota-mini" style="display:block;margin-top:8px">Tu recap se está descongelando… 🧊</span>
+      </button>
+      <button type="button" class="zona" data-zona="interior" style="margin-bottom:0">
+        <span class="titulo-zona">🥚 El interior</span>
+        <span class="pista">Baldas, huevera y cajón con tus fotos</span>
+        <span class="baldas"><span class="balda"></span><span class="balda"></span><span class="balda"></span></span>
+      </button>
+    </div>
+    <div class="explicacion" aria-live="polite">
+      <div id="explicacion-cuerpo" class="cuerpo"></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <h2>Y además…</h2>
+  <div class="tarjetas">
+    <article class="tarjeta"><span class="emoji">🎞️</span><h3>Editor con películas</h3>
+      <p>Doce películas a la vista, marco con etiqueta personalizable, fecha y modo experto con los ajustes finos cuando los necesitas.</p></article>
+    <article class="tarjeta"><span class="emoji">🔥</span><h3>Racha diaria</h3>
+      <p>Una foto al día mantiene la llama. Al sumar un día nuevo, celebración en grande, como debe ser.</p></article>
+    <article class="tarjeta"><span class="emoji">🧊</span><h3>Recap en hielo</h3>
+      <p>El recap semanal y el mensual esperan congelados y se descongelan un poco cada día hasta abrirse en su fecha.</p></article>
+    <article class="tarjeta"><span class="emoji">🧲</span><h3>Widgets</h3>
+      <p>Tu racha con su llama y tu carrete, en la pantalla de inicio del móvil, con la misma pinta que la app.</p></article>
+    <article class="tarjeta"><span class="emoji">👆</span><h3>Gestos de nevera</h3>
+      <p>Desliza en la puerta para ir a Mis fotos o al Carrete, gira la nevera para abrirla y arrastra tus fotos por la puerta.</p></article>
+    <article class="tarjeta"><span class="emoji">🔔</span><h3>Avisos que merecen la pena</h3>
+      <p>Carrete listo, recap descongelado y foto del día. Pocos avisos y con horas tranquilas, ajustables en la app.</p></article>
+  </div>
+</section>
+
+</main>
+<footer>
+  <hr class="raya">
+  <nav class="paginas" aria-label="Páginas de Chupieditor"><a class="btn" href="index.html"><span class="iman" style="background:#C93B4E"></span>Inicio</a><a class="btn activo" href="como-funciona.html"><span class="iman" style="background:#3E6FB5"></span>Cómo funciona</a><a class="btn" href="compartir.html"><span class="iman" style="background:#E3A72F"></span>Compartir</a><a class="btn" href="versiones.html"><span class="iman" style="background:#4E8A5A"></span>Versiones</a><a class="btn" href="descargar.html"><span class="iman" style="background:#B83A5E"></span>Descargar</a></nav>
+  <p class="firma">Chupieditor · Todo local, sin cuenta y sin nube. Tus fotos son tuyas.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var datos = {
+    congelador: {emoji:"🧊", titulo:"El congelador: tu carrete",
+      texto:"Aquí vive el carrete de 27 fotos. Disparas sin ver, como con una desechable de verdad, y las fotos se quedan en frío hasta que terminas el carrete. Al revelarlo se descongela todo de golpe: la sorpresa forma parte del juego."},
+    puerta: {emoji:"🧲", titulo:"La puerta: tus fotos con imán",
+      texto:"Tus dos últimas fotos quedan pegadas en la puerta con su imán, para moverlas por el hueco grande de la nevera. Y junto a ellas, la llama de tu racha: una foto al día y sigue encendida."},
+    nota: {emoji:"📌", titulo:"La nota: tu recap",
+      texto:"En la nota de la nevera se prepara tu recap semanal y mensual, como un cubito de hielo que se va descongelando día a día. Cuando llega su día, se abre con tus mejores fotos del periodo."},
+    interior: {emoji:"🥚", titulo:"El interior: Mis fotos",
+      texto:"Abre la nevera y dentro están todas tus fotos: en las baldas, en la huevera y en el cajón. Tu diario, tus favoritas y tus álbumes, ordenados como en casa."}
+  };
+  var cuerpo = document.getElementById("explicacion-cuerpo");
+  var zonas = document.querySelectorAll(".zona");
+  function mostrar(clave){
+    var d = datos[clave];
+    if(!d) return;
+    zonas.forEach(function(z){ z.classList.toggle("activa", z.dataset.zona === clave); });
+    cuerpo.innerHTML = '<span class="emoji">' + d.emoji + '</span><h3>' + d.titulo + '</h3><p>' + d.texto + '</p>';
+    cuerpo.classList.remove("cuerpo"); void cuerpo.offsetWidth; cuerpo.classList.add("cuerpo");
+  }
+  zonas.forEach(function(z){ z.addEventListener("click", function(){ mostrar(z.dataset.zona); }); });
+  mostrar("puerta");
+})();
+</script>
+
+</body>
+</html>
