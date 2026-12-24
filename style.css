@@ -316,7 +316,10 @@ body.visor-abierto{overflow:hidden}
 }
 
 /* ---------- Botones de acción del inicio ---------- */
-.acciones-hero{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+/* Pegaditos sin solaparse: 10px bastan para la sombra inferior
+   del botón de arriba (5px; con hover sube 2px y la sombra es 8px). */
+.acciones-hero{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin-top:26px}
+.acciones-hero .btn.grande{margin:0;flex:0 1 auto}
 
 /* ---------- Adaptación a móvil ---------- */
 html,body{overflow-x:clip}
