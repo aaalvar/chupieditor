@@ -699,7 +699,7 @@ body.expert:not(.no-photo) .stage-toolbar{display:flex;animation:none}
 }
 canvas#preview{
   max-width:100%;max-height:100%;width:auto;height:auto;display:block;
-  border-radius:6px;box-shadow:0 18px 44px rgba(84,55,32,.28);background:#fffdf7;
+  border-radius:6px;box-shadow:0 18px 44px rgba(84,55,32,.28);background:transparent;
 }
 body.no-photo .canvas-wrap,body.no-photo canvas#preview{display:none!important}
 .dropzone{
@@ -2306,13 +2306,38 @@ function render(longEdge,original,ov){
 }
 
 var preview=$("#preview");
+/* Tamaño mostrado fijo, independiente de la resolución interna del lienzo:
+   al mover un deslizador se revela a 720 px y al soltar a 1080, y si el
+   tamaño en pantalla siguiera al interno la foto encogería y parpadearía
+   dejando ver el fondo. Se ajusta a la caja con la proporción del revelado
+   y sin pasar del tamaño que tendría el revelado completo (1080). */
+var previewRefLong=0;
+function fitPreview(w,h,refLong){
+  var wrap=$("#canvas-wrap");
+  if(!wrap||!w||!h)return;
+  if(refLong)previewRefLong=refLong;
+  var ww=wrap.clientWidth,wh=wrap.clientHeight;
+  if(!ww||!wh)return;
+  var scale=Math.min(ww/w,wh/h);
+  if(previewRefLong)scale=Math.min(scale,previewRefLong/Math.max(w,h));
+  var dw=Math.max(1,Math.floor(w*scale)),dh=Math.max(1,Math.floor(h*scale));
+  /* El redondeo del marco a 720/1080 mueve la proporción ~1 px: si el tamaño
+     nuevo casi coincide con el actual, se queda el actual y no hay salto. */
+  var cw=parseFloat(preview.style.width),ch=parseFloat(preview.style.height);
+  if(cw&&ch&&Math.abs(cw-dw)<=2&&Math.abs(ch-dh)<=2)return;
+  preview.style.width=dw+"px";
+  preview.style.height=dh+"px";
+}
+window.addEventListener("resize",function(){
+  if(source&&preview.width)fitPreview(preview.width,preview.height);
+});
 function renderPreview(develop,edge){
   if(!source)return;
   if(originalView){originalView=false;
     var ob=$("#btn-original-toggle");if(ob)ob.setAttribute("aria-pressed","false");}
   var out=render(edge||1080,false);
   if(expert&&state.compareSplit<100){
-    var orig=render(1080,true);
+    var orig=render(edge||1080,true);
     var ctx=out.getContext("2d");
     var splitX=Math.round(out.width*state.compareSplit/100);
     if(splitX>0)ctx.drawImage(orig,0,0,splitX,orig.height,0,0,splitX,out.height);
@@ -2323,6 +2348,8 @@ function renderPreview(develop,edge){
     ctx.fillStyle="#ffb02e";ctx.font="700 "+Math.max(13,out.width*0.026)+"px system-ui";
     ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("⇔",splitX,out.height/2);
   }
+  fitPreview(out.width,out.height,
+    Math.max(out.width,out.height)*1080/(edge||1080));
   if(preview.width!==out.width||preview.height!==out.height){
     preview.width=out.width;preview.height=out.height;}
   preview.getContext("2d").drawImage(out,0,0);
@@ -2923,6 +2950,7 @@ function setExpert(on,announce){
     state.compareSplit=100;setSlider("compareSplit",100);needRender=true;
   }
   try{localStorage.setItem("editor-desechable-expert",expert?"1":"0")}catch(e){}
+  if(source&&preview.width)fitPreview(preview.width,preview.height);
   if(source&&needRender)renderPreview(false);
   if(!first&&document.querySelector(".controls").animate){
     var controls=document.querySelector(".controls");
@@ -3051,6 +3079,7 @@ var compare=$("#btn-compare");
 function showOriginal(on){
   if(!source)return;
   var out=render(1080,on);
+  fitPreview(out.width,out.height,Math.max(out.width,out.height));
   if(preview.width!==out.width||preview.height!==out.height){
     preview.width=out.width;preview.height=out.height;}
   preview.getContext("2d").drawImage(out,0,0);
