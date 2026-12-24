@@ -29,20 +29,30 @@
 <section class="seccion">
   <div class="foto-interactiva-zona">
     <figure class="foto-interactiva">
-      <img src="img/nevera.png" alt="Captura real de la nevera de Chupieditor, con el congelador arriba, las fotos pegadas en la puerta, la llama de la racha y el acceso a Mis fotos" width="1080" height="2207" decoding="async">
+      <img src="img/nevera.png" alt="Captura real de la nevera de Chupieditor, con Ajustes, el congelador, las fotos pegadas en la puerta, la llama de la racha, el muro de la fiesta y la barra Foto, Carrete, Mis fotos y Social" width="1080" height="2207" decoding="async">
+      <button type="button" class="punto punto-ajustes" data-zona="ajustes" aria-label="Explicar Ajustes" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Ajustes</span></button>
       <button type="button" class="punto punto-congelador" data-zona="congelador" aria-label="Explicar el congelador" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Congelador</span></button>
       <button type="button" class="punto punto-racha" data-zona="racha" aria-label="Explicar la racha" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Racha</span></button>
       <button type="button" class="punto punto-puerta" data-zona="puerta" aria-label="Explicar la puerta con las fotos" aria-pressed="true"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">La puerta</span></button>
-      <button type="button" class="punto punto-interior" data-zona="interior" aria-label="Explicar el interior, Mis fotos" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Interior</span></button>
+      <button type="button" class="punto punto-muro" data-zona="muro" aria-label="Explicar el muro de la fiesta" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Muro de la fiesta</span></button>
+      <button type="button" class="punto punto-foto" data-zona="foto" aria-label="Explicar Foto" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Foto</span></button>
+      <button type="button" class="punto punto-carrete" data-zona="carrete" aria-label="Explicar Carrete" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Carrete</span></button>
+      <button type="button" class="punto punto-interior" data-zona="interior" aria-label="Explicar el interior, Mis fotos" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Mis fotos</span></button>
+      <button type="button" class="punto punto-social" data-zona="social" aria-label="Explicar Social" aria-pressed="false"><span class="marcador" aria-hidden="true"></span><span class="etiqueta-punto">Social</span></button>
       <figcaption>Toca un punto de la captura para ver qué hace cada parte.</figcaption>
     </figure>
     <div class="explicacion-foto" aria-live="polite">
       <div id="explicacion-cuerpo" class="cuerpo"></div>
       <div class="selector-zonas" role="group" aria-label="Partes de la nevera">
+        <button type="button" data-zona="ajustes">☀️ Ajustes</button>
         <button type="button" data-zona="congelador">🧊 Congelador</button>
         <button type="button" data-zona="puerta">🧲 Puerta</button>
         <button type="button" data-zona="racha">🔥 Racha</button>
-        <button type="button" data-zona="interior">🥚 Interior</button>
+        <button type="button" data-zona="muro">🎉 Muro de la fiesta</button>
+        <button type="button" data-zona="foto">📷 Foto</button>
+        <button type="button" data-zona="carrete">🎞️ Carrete</button>
+        <button type="button" data-zona="interior">🥚 Mis fotos</button>
+        <button type="button" data-zona="social">🔥 Social</button>
       </div>
     </div>
   </div>
@@ -210,14 +220,24 @@
 <script>
 (function(){
   var datos = {
+    ajustes: {emoji:"☀️", titulo:"Ajustes: la app a tu manera",
+      texto:"Desde la esquina superior derecha ajustas tu perfil y cómo se comporta Chupieditor: avisos, animaciones y la guía rápida de la nevera, además de la información de la aplicación. Todo sigue guardado en tu móvil, sin cuenta y sin nube."},
     congelador: {emoji:"🧊", titulo:"El congelador: tu carrete",
       texto:"La parte de arriba de la nevera es el congelador. Ahí vive el carrete de 27 fotos: disparas sin ver, como con una desechable de verdad, y las fotos se quedan en frío hasta que lo revelas. Al hacerlo se descongela todo de golpe; la sorpresa forma parte del juego."},
     puerta: {emoji:"🧲", titulo:"La puerta: tus fotos con imán",
       texto:"Tus fotos recientes quedan pegadas en la puerta con su imán y su fecha. Puedes arrastrarlas por el hueco grande y dejarlas como te guste, igual que en la nevera de casa. El calendario marca el día de hoy."},
     racha: {emoji:"🔥", titulo:"La racha: una foto al día",
       texto:"La llama de la esquina es tu racha. Una foto al día y sigue encendida; al hacer la de hoy, Chupieditor suma un día y lo celebra. También puedes llevarla en un widget en la pantalla de inicio."},
-    interior: {emoji:"🥚", titulo:"El interior: Mis fotos",
-      texto:"Desde «Mis fotos» abres la nevera por dentro: la huevera con tus favoritas, el diario del mes con una foto por día y tus álbumes. Todo guardado en tu móvil, sin cuenta y sin nube."}
+    muro: {emoji:"🎉", titulo:"Muro de la fiesta: que aporten por QR",
+      texto:"El muro sirve para reunir fotos de una fiesta en un mismo sitio. Enseñas su QR y quien lo escanee puede aportar sus fotos al muro, para que la noche no quede repartida entre los móviles de todo el mundo."},
+    foto: {emoji:"📷", titulo:"Foto: a revelar",
+      texto:"El botón Foto es la entrada rápida para hacer o elegir una foto y pasarla por el editor: doce películas, presentación, etiqueta y ajustes antes de descargarla o compartirla. Al terminar, la foto nueva acaba pegada en la puerta de tu nevera."},
+    carrete: {emoji:"🎞️", titulo:"Carrete: directo al congelador",
+      texto:"Carrete te lleva al congelador, donde vive tu carrete de 27 exposiciones. Ahí disparas sin ver, consultas cuántas quedan y, cuando toca, lo llevas al laboratorio para revelarlas todas de golpe."},
+    interior: {emoji:"🥚", titulo:"Mis fotos: el interior de la nevera",
+      texto:"Desde «Mis fotos» abres la nevera por dentro: la huevera con tus favoritas, el diario del mes con una foto por día y tus álbumes. Todo guardado en tu móvil, sin cuenta y sin nube."},
+    social: {emoji:"🔥", titulo:"Social: racha, recaps y compartidos",
+      texto:"Social junta tu llama y tus números con los recaps semanal y mensual, que esperan congelados hasta su día. También es donde ves lo compartido, sin convertir Chupieditor en una red social ni subir tus fotos a una nube."}
   };
   var cuerpo = document.getElementById("explicacion-cuerpo");
   var puntos = document.querySelectorAll(".foto-interactiva .punto");

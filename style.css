@@ -219,6 +219,28 @@ ul.lista li:nth-child(5)::before{background:var(--red)}
 .foto-interactiva .punto-puerta:hover .etiqueta-punto,
 .foto-interactiva .punto-puerta:focus-visible .etiqueta-punto,
 .foto-interactiva .punto-puerta.activa .etiqueta-punto{transform:translate(-50%,0)}
+.punto-ajustes .marcador,.punto-muro .marcador,.punto-foto .marcador,.punto-carrete .marcador,.punto-social .marcador{width:13px;height:13px;border-width:2px}
+.punto-ajustes{left:67.5%;top:.6%;width:29%;height:6.2%;border-radius:999px}
+.punto-ajustes .marcador{left:7%;top:50%}
+.punto-ajustes .etiqueta-punto{right:0;top:calc(100% + 7px)}
+.punto-muro{left:22.2%;top:88.5%;width:55.6%;height:4.5%;border-radius:14px}
+.punto-muro .marcador{left:3.5%;top:50%}
+.punto-muro .etiqueta-punto{left:50%;top:-31px;transform:translate(-50%,4px)}
+.foto-interactiva .punto-muro:hover .etiqueta-punto,
+.foto-interactiva .punto-muro:focus-visible .etiqueta-punto,
+.foto-interactiva .punto-muro.activa .etiqueta-punto{transform:translate(-50%,0)}
+.punto-foto{left:1.5%;top:93.4%;width:24.5%;height:6.1%}
+.punto-foto .marcador{left:10%;top:24%}
+.punto-foto .etiqueta-punto{left:0;top:-30px}
+.punto-carrete{left:27.5%;top:93.4%;width:21%;height:6.1%}
+.punto-carrete .marcador{left:88%;top:22%}
+.punto-carrete .etiqueta-punto{left:50%;top:-30px;transform:translate(-50%,4px)}
+.foto-interactiva .punto-carrete:hover .etiqueta-punto,
+.foto-interactiva .punto-carrete:focus-visible .etiqueta-punto,
+.foto-interactiva .punto-carrete.activa .etiqueta-punto{transform:translate(-50%,0)}
+.punto-social{left:74%;top:93.4%;width:23.5%;height:6.1%}
+.punto-social .marcador{left:88%;top:22%}
+.punto-social .etiqueta-punto{right:0;top:-30px}
 .punto-interior{left:52%;top:93.2%;width:21%;height:6.2%}
 .punto-interior .marcador{left:88%;top:22%}
 .punto-interior .etiqueta-punto{right:0;top:-30px}
