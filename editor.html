@@ -740,11 +740,18 @@ body:not(.no-photo) .dropzone{display:none}
 .example-photo:hover{transform:rotate(0) translateY(-2px);border-color:var(--magenta)}
 .example-photo img{display:block;width:100%;height:auto;border-radius:14px}
 .example-photo span{display:block;padding:9px 6px 4px;font-weight:850;color:var(--magenta)}
-.drop-demo{
-  color:var(--muted);font-size:.92rem;font-weight:750;padding:.5rem .9rem;
-  text-decoration:underline;text-underline-offset:3px;
+.drop-actions{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+  gap:.7rem;margin-top:.35rem;
 }
-.drop-demo:hover{color:var(--ink)}
+.drop-actions .drop-cta{margin-top:0}
+.drop-demo{
+  background:#fff;border:2px solid #EFE2CF;color:var(--ink);
+  font-size:.98rem;font-weight:800;padding:.92rem 1.35rem;border-radius:999px;
+  box-shadow:0 4px 0 #E3D2B8;transition:transform .22s var(--spring),border-color .2s;
+}
+.drop-demo:hover{color:var(--magenta);border-color:var(--magenta);transform:translateY(-1px)}
+.drop-demo:active{transform:scale(.97)}
 .file-cover{
   position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
   z-index:5;margin:0;padding:0;border:0;font-size:16px;
@@ -1175,12 +1182,14 @@ try{
       <div class="brand-name">Chupieditor <span>web</span></div>
       <h1>Sube una foto</h1>
       <p>Se revela al momento como una desechable: grano, flash quemado, marco negro y fecha naranja. Arrastra una o varias fotos, pégalas con Ctrl+V o elige desde tu ordenador.</p>
-      <span class="drop-cta">Elegir foto</span>
+      <div class="drop-actions">
+        <span class="drop-cta">Elegir foto</span>
+        <button class="drop-demo above-cover" id="btn-visor-drop" type="button">🖼 Ver mis fotos</button>
+      </div>
       <button class="example-photo above-cover" id="btn-demo" type="button" aria-label="¿No tienes foto? ¡Prueba con Polo!">
         <img src="img/ejemplo-gato.jpg" alt="Polo durmiendo" width="1920" height="870">
         <span>¿No tienes foto? ¡Prueba con Polo!</span>
       </button>
-      <button class="drop-demo above-cover" id="btn-visor-drop" type="button" style="text-decoration:none">🖼 Ver mis fotos</button>
       <input class="file-cover" type="file" id="file-input" accept="image/*" multiple aria-label="Elegir foto">
     </div>
     <div class="canvas-wrap" id="canvas-wrap">
