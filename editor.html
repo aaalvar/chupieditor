@@ -1727,7 +1727,7 @@ var MODES={
   infrarroja:{sat:1.25,contrast:.30,lift:.08,warm:[1.30,.82,1.05],shadow:[.055,.000,.045],high:[.080,.010,.040],fade:.08,mono:0,sepia:0,green:-.4,magenta:1.15,falloff:.3,glow:.34,aberr:1.4,vignette:52,leak:22,grain:"mucho"},
   fotocopia:{sat:0,contrast:.62,lift:.02,warm:[1,1,1],shadow:[0,0,0],high:[0,0,0],fade:0,mono:1,sepia:0,green:0,magenta:0,falloff:.15,glow:0,aberr:.3,vignette:22,leak:0,grain:"brutal"}
 };
-var GRAIN={sin:0,poco:.032,normal:.066,mucho:.115,brutal:.175};
+var GRAIN={sin:0,poco:.055,normal:.105,mucho:.17,brutal:.26};
 var DEFAULTS={
   mode:"flash",frame:"negro",frameColor:"#e30613",frameWidth:100,
   date:"corta",dateColor:[255,140,26],datePos:"br",dateSize:100,customDate:null,
@@ -1871,7 +1871,6 @@ function grade(canvas,seed){
   var expF=Math.pow(2,state.exposure/58);
   var inten=state.intensity/100;
   var vig=state.vignette/100*0.85;
-  var grainAmt=GRAIN[state.grain]!=null?GRAIN[state.grain]:GRAIN.normal;
   var satMul=1+state.saturation/100;
   var temp=state.temperature/100;
   var tintAmt=(state.tint||0)/100,wb=state.wb||[1,1,1];
@@ -1927,14 +1926,6 @@ function grade(canvas,seed){
       if(inten<1){r=or+(r-or)*inten;g=og+(g-og)*inten;b=ob+(b-ob)*inten}
       var v=1-vig*Math.pow(clamp(d2),1.6);
       r*=v;g*=v;b*=v;
-      if(grainAmt>0){
-        var lum2=clamp(0.299*r+0.587*g+0.114*b);
-        var gAmt=grainAmt*(1.15-Math.abs(lum2-0.42)*1.1);
-        var clump=grainTile[(((y>>1)+seedOff)&255)*256+(((x>>1)+seedOff)&255)];
-        var fine=grainTile[((y+seedOff*3)&255)*256+((x+seedOff)&255)];
-        var n=(clump*0.68+fine*0.32)*gAmt;
-        r+=n;g+=n*0.92;b+=n*1.05;
-      }
       d[i]=clamp(r)*255;d[i+1]=clamp(g)*255;d[i+2]=clamp(b)*255;d[i+3]=255;
     }
   }
@@ -1946,7 +1937,41 @@ function grade(canvas,seed){
     gx.drawImage(canvas,0,0);
     ctx.save();ctx.globalCompositeOperation="screen";ctx.globalAlpha=m.glow;ctx.drawImage(glow,0,0);ctx.restore();
   }
+  addGrain(canvas,seed);
   return canvas;
+}
+/* Grano de película, después del glow para que no lo lave. El tamaño de
+   grano escala con la resolución del revelado: si fuera de 1 px, al ver la
+   foto a tamaño de pantalla se promediaría y desaparecería (eso pasaba:
+   «no añade grano»). Así se ve igual en la vista previa y al exportar. */
+function grainSample(u,v){
+  var x0=Math.floor(u),y0=Math.floor(v),fx=u-x0,fy=v-y0;
+  x0&=255;y0&=255;var x1=(x0+1)&255,y1=(y0+1)&255;
+  var a=grainTile[y0*256+x0],b=grainTile[y0*256+x1];
+  var c=grainTile[y1*256+x0],d=grainTile[y1*256+x1];
+  return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy;
+}
+function addGrain(canvas,seed){
+  var amt=GRAIN[state.grain]!=null?GRAIN[state.grain]:GRAIN.normal;
+  if(!amt)return;
+  var w=canvas.width,h=canvas.height,ctx=canvas.getContext("2d");
+  var img=ctx.getImageData(0,0,w,h),d=img.data;
+  var cell=Math.max(1,Math.max(w,h)/900);
+  var inv=1/cell,inv2=1/(cell*2.2);
+  var seedOff=((seed!=null?seed:state.seed)*37)%251;
+  for(var y=0;y<h;y++){
+    var vFine=y*inv+seedOff*3,vClump=y*inv2+seedOff;
+    for(var x=0;x<w;x++){
+      var i=(y*w+x)*4;
+      var lum=(d[i]*0.299+d[i+1]*0.587+d[i+2]*0.114)/255;
+      var gAmt=amt*(1.25-Math.abs(lum-0.42)*1.15);
+      if(gAmt<amt*0.35)gAmt=amt*0.35;
+      var n=(grainSample(x*inv2+seedOff,vClump)*0.55+
+             grainSample(x*inv+seedOff,vFine)*0.45)*gAmt*255;
+      d[i]+=n;d[i+1]+=n*0.92;d[i+2]+=n*1.05;
+    }
+  }
+  ctx.putImageData(img,0,0);
 }
 
 function addLeakDustScratch(canvas,seed){
