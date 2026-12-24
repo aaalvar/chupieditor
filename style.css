@@ -19,21 +19,21 @@ a{color:inherit}
 
 /* ---------- Cabecera y navegación ---------- */
 header.top{padding:22px 0 8px;text-align:center}
-.marca{display:flex;align-items:center;justify-content:center;gap:10px}
+.marca{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(1.9rem,5vw,2.6rem)}
 .logo-img{
   /* PNG transparente tal cual, sin borde ni fondo.
+     El tamaño va en em para crecer con el texto «Chupieditor»:
+     la cámara visible queda con una altura parecida a la del título.
      object-fit solo recorta el margen transparente de la imagen,
      la cámara no se deforma ni se corta. */
-  width:104px;height:64px;flex:none;
+  width:2.15em;height:1.32em;flex:none;
   object-fit:cover;object-position:center;
-  margin:0 -14px;
+  margin:0 -.29em;
 }
-.logo{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin:0}
+.logo{font-size:1em;font-weight:800;letter-spacing:-.02em;margin:0}
 .logo .dot{color:var(--red)}
 @media(max-width:480px){
-  .marca{gap:8px}
-  .logo-img{width:84px;height:52px;margin:0 -11px}
-  .logo{font-size:1.75rem}
+  .marca{gap:8px;font-size:1.75rem}
 }
 .tagline{color:var(--muted);margin:.35rem auto 0;max-width:560px;font-size:1.05rem}
 nav.paginas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 8px}
