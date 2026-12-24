@@ -19,8 +19,21 @@ a{color:inherit}
 
 /* ---------- Cabecera y navegación ---------- */
 header.top{padding:26px 0 8px;text-align:center}
+.marca{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.5vw,18px)}
+.logo-img{
+  width:clamp(92px,16vw,128px);height:clamp(54px,9.5vw,74px);flex:none;
+  object-fit:cover;object-position:center;background:#FFF;
+  border:2px solid #E7D8C4;border-radius:18px;
+  box-shadow:0 5px 14px rgba(90,55,35,.16),0 2px 0 #E0CDB2;
+  transform:rotate(-1.5deg);
+}
 .logo{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin:0}
 .logo .dot{color:var(--red)}
+@media(max-width:480px){
+  .marca{gap:9px}
+  .logo-img{width:82px;height:50px;border-radius:14px}
+  .logo{font-size:1.8rem}
+}
 .tagline{color:var(--muted);margin:.35rem auto 0;max-width:560px;font-size:1.05rem}
 nav.paginas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 8px}
 .btn{
