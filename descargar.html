@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Descargar · Chupieditor</title>
-<meta name="description" content="Descarga Chupieditor para Android desde GitHub Releases. Gratis, sin cuenta y sin nube.">
+<meta name="description" content="Descarga Chupieditor para Android desde GitHub Releases. Gratis, sin cuenta y sin nube. Seguridad y permisos explicados sin humo.">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="animaciones.css">
 <link rel="icon" type="image/png" href="img/logo.png">
@@ -27,6 +27,7 @@
   <p>Chupieditor es para Android y se descarga desde GitHub, donde están todas las versiones publicadas.</p>
   <p style="margin-top:30px"><a class="btn grande" href="https://github.com/aaalvar/chupieditor/releases">⬇️ Descargar Chupieditor para Android</a></p>
   <p style="color:var(--muted);margin-top:14px">Gratis · Sin cuenta · Sin nube</p>
+  <p style="margin-top:10px"><a href="#seguridad"><strong>¿Es seguro? Léelo sin humo ↓</strong></a></p>
 </section>
 
 <section class="seccion">
@@ -37,6 +38,42 @@
     <li>Al actualizar, instala la versión nueva encima de la anterior: tus fotos, tu racha y tus ajustes se quedan donde estaban.</li>
     <li>La primera vez, la introducción te enseña la nevera girándola. No se puede saltar, pero es cortita y se hace con cariño.</li>
   </ul>
+</section>
+
+<section class="seccion" id="seguridad">
+  <h2>Seguridad, sin vender humo</h2>
+  <p class="apartados-intro">No te vamos a decir que sea «100&nbsp;% seguro», porque ninguna aplicación puede prometer eso. Esto es lo que Chupieditor hace, lo que no hace y lo que debes tener en cuenta antes de instalarlo.</p>
+
+  <div class="tarjetas">
+    <article class="tarjeta"><span class="emoji">🔒</span><h3>Tus fotos no viajan solas</h3>
+      <p>Chupieditor no tiene cuenta, servidor propio ni nube: las fotos se revelan y se guardan en el almacenamiento interno de la app, en tu móvil. No se suben para editarlas y no hay publicidad, analítica ni rastreadores.</p>
+      <p style="margin-top:12px">La única conexión que hace la app por su cuenta es al abrirla, para preguntar a GitHub si hay una versión nueva. En esa petición no van tus fotos ni una cuenta tuya; GitHub recibe los datos normales de cualquier conexión, como tu dirección IP.</p>
+      <p style="margin-top:12px">Una foto sale del móvil cuando tú decides exportarla a <strong>Descargas/Chupieditor</strong>, compartirla con otra aplicación o pasar un álbum mediante un archivo <strong>.chupi</strong> o un QR. A partir de ahí manda la persona o el servicio que la reciba.</p>
+    </article>
+
+    <article class="tarjeta"><span class="emoji">📦</span><h3>Fuera de Google Play</h3>
+      <p>Chupieditor no está en Google Play y su desarrollador no está verificado por Google como desarrollador de la tienda. Por tanto, Google no ha revisado la app ni le ha puesto su sello.</p>
+      <p style="margin-top:12px">Por eso Android y Play Protect pueden avisar al instalar el APK. Ese aviso, por sí solo, no significa que sea malware, pero tampoco hay que ignorarlo a ciegas: descarga Chupieditor únicamente desde esta web o desde las versiones oficiales de <a href="https://github.com/aaalvar/chupieditor/releases"><strong>GitHub</strong></a>, nunca desde páginas de APKs o copias modificadas.</p>
+      <p style="margin-top:12px">El proyecto y sus versiones están en GitHub para que puedas comprobar de dónde sale cada descarga. Al actualizar, instala encima solo una versión oficial: si la firma no coincide con la de la app instalada, Android no dejará sustituirla.</p>
+    </article>
+  </div>
+
+  <h3 style="margin-top:34px">Permisos que pide y para qué</h3>
+  <ul class="lista">
+    <li><strong>Cámara:</strong> para disparar fotos y escanear códigos QR cuando usas esas funciones. Puedes denegarla y seguir eligiendo fotos ya hechas.</li>
+    <li><strong>Notificaciones:</strong> para avisarte de la foto del día o de tu racha, si activas esos recordatorios.</li>
+    <li><strong>Internet:</strong> solo para comprobar al abrir si GitHub ha publicado una versión nueva y, si tú pulsas descargar, abrir esa descarga en el navegador.</li>
+    <li><strong>Inicio tras reiniciar:</strong> para volver a programar los recordatorios después de apagar y encender el móvil.</li>
+    <li><strong>Vibración:</strong> para la respuesta táctil al disparar y tocar algunos controles.</li>
+    <li><strong>Almacenamiento, solo en Android 8 y 9:</strong> para guardar las fotos exportadas en Descargas. En Android moderno no pide acceso general a tu galería ni a tus archivos.</li>
+  </ul>
+  <p>No pide ubicación, micrófono, contactos ni acceso completo a tus fotos. Cuando eliges una imagen, Android le entrega únicamente la que has seleccionado.</p>
+
+  <div class="nota">
+    <h3>📍 Dos cosas que conviene saber</h3>
+    <p>Si la foto original trae coordenadas EXIF, una exportación en JPG o PNG puede conservarlas. Puedes revisarlas, cambiarlas o quitarlas en el editor antes de compartirla.</p>
+    <p>Chupieditor no sube tus datos a su nube porque no tiene ninguna. Aun así, si tienes activada la copia de seguridad de Android en tu cuenta de Google, el sistema puede incluir datos de la app en esa copia según tus ajustes. Eso lo controla Android, no Chupieditor.</p>
+  </div>
 </section>
 
 <div class="nota">
