@@ -2763,10 +2763,10 @@ function loadFile(file){
 function demoPhoto(){
   var img=new Image();
   img.onload=function(){
-    setSource(img,img.naturalWidth,img.naturalHeight,"ejemplo-gato",
+    setSource(img,img.naturalWidth,img.naturalHeight,"polo-durmiendo",
       new Date(2026,11,16,17,28,37),
       {place:"",info:"📷 16/12/2026, 17:28:37 · Foto de ejemplo"});
-    toast("Foto de ejemplo revelada: el gato durmiendo 🐱");
+    toast("Foto de ejemplo revelada: Polo durmiendo 🐱");
   };
   img.onerror=function(){toast("No pude cargar la foto de ejemplo")};
   img.src="img/ejemplo-gato.jpg";
