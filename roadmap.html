@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Chupieditor, lo hecho y lo que viene</title>
+<meta name="description" content="Roadmap interactivo de Chupieditor: de la v0.8 y la v0.9 al carrete de fiesta por QR, las estadísticas de racha y el widget de la nevera. Sin fechas ni promesas.">
+<!-- SEO -->
+<meta name="theme-color" content="#F6F1E9">
+<link rel="canonical" href="https://chupieditor.bofiusfai.com/roadmap.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Chupieditor">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chupieditor">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Roadmap · Chupieditor, lo hecho y lo que viene">
+<meta property="og:description" content="Roadmap interactivo de Chupieditor: de la v0.8 y la v0.9 al carrete de fiesta por QR, las estadísticas de racha y el widget de la nevera. Sin fechas ni promesas.">
+<meta property="og:url" content="https://chupieditor.bofiusfai.com/roadmap.html">
+<meta property="og:image" content="https://chupieditor.bofiusfai.com/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chupieditor, tu cámara desechable en el móvil. Todo local, sin cuenta y sin nube.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roadmap · Chupieditor, lo hecho y lo que viene">
+<meta name="twitter:description" content="Roadmap interactivo de Chupieditor: de la v0.8 y la v0.9 al carrete de fiesta por QR, las estadísticas de racha y el widget de la nevera. Sin fechas ni promesas.">
+<meta name="twitter:image" content="https://chupieditor.bofiusfai.com/img/og.png">
+<meta name="twitter:image:alt" content="Chupieditor, tu cámara desechable en el móvil. Todo local, sin cuenta y sin nube.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "url": "https://chupieditor.bofiusfai.com/roadmap.html",
+   "name": "Roadmap · Chupieditor, lo hecho y lo que viene",
+   "description": "Roadmap interactivo de Chupieditor: de la v0.8 y la v0.9 al carrete de fiesta por QR, las estadísticas de racha y el widget de la nevera. Sin fechas ni promesas.",
+   "inLanguage": "es",
+   "isPartOf": {
+    "@id": "https://chupieditor.bofiusfai.com/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://chupieditor.bofiusfai.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Roadmap",
+     "item": "https://chupieditor.bofiusfai.com/roadmap.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- /SEO -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="animaciones.css">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<style>
+/* ---------- Roadmap interactivo: el camino de imanes ---------- */
+.leyenda{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:18px 0 6px}
+.leyenda span{
+  display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;
+  background:var(--paper);border:2px solid #EFE2CF;border-radius:999px;padding:7px 15px;
+  box-shadow:0 3px 0 #E0CDB2;
+}
+.leyenda i{width:14px;height:14px;border-radius:50%;flex:none;
+  box-shadow:inset -2px -3px 4px rgba(0,0,0,.25),inset 2px 2px 3px rgba(255,255,255,.6)}
+.estado-hecho{--estado:#4E8A5A;--estado-fondo:#E4F0E2}
+.estado-proximo{--estado:#C93B4E;--estado-fondo:#F7DCE3}
+.estado-adelante{--estado:#3E6FB5;--estado-fondo:#E1EAF6}
+.estado-estudio{--estado:#B07D1E;--estado-fondo:#F9EED3}
+.leyenda .estado-hecho i{background:#4E8A5A}
+.leyenda .estado-proximo i{background:#C93B4E}
+.leyenda .estado-adelante i{background:#3E6FB5}
+.leyenda .estado-estudio i{background:#E3A72F}
+
+.progreso-zona{max-width:640px;margin:22px auto 0;text-align:center}
+.progreso-texto{font-weight:800;color:var(--muted);margin:0 0 8px;font-size:.95rem}
+.progreso{height:14px;border-radius:999px;background:#EBDCC4;border:2px solid #E0CDB2;overflow:hidden}
+.progreso-barra{
+  height:100%;width:0;border-radius:999px;
+  background:repeating-linear-gradient(45deg,var(--magenta) 0 12px,var(--pink) 12px 24px);
+  transition:width .6s cubic-bezier(.2,.9,.3,1);
+}
+
+/* La puerta de la nevera sobre la que va pegado el camino. */
+.puerta{
+  position:relative;margin:34px auto 0;max-width:880px;
+  background:linear-gradient(165deg,#FFFDF8 0%,#FBF3E4 55%,#F6E9D2 100%);
+  border:3px solid #E7D8C4;border-radius:34px;box-shadow:var(--shadow);
+  padding:44px 26px 40px;overflow:hidden;
+}
+.puerta::before{ /* brillo de la puerta */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);
+}
+.camino{position:relative;list-style:none;margin:0;padding:0}
+.camino::before{ /* el hilo de puntos que une los imanes */
+  content:"";position:absolute;top:14px;bottom:14px;left:50%;width:0;
+  border-left:4px dashed #D9BE96;transform:translateX(-50%);
+}
+.paso{position:relative;width:calc(50% - 44px);margin:0 0 30px}
+.paso:last-child{margin-bottom:0}
+.paso:nth-child(odd){margin-right:auto}
+.paso:nth-child(even){margin-left:auto}
+.paso:nth-child(odd) .paso-tarjeta{transform:rotate(-1.1deg)}
+.paso:nth-child(even) .paso-tarjeta{transform:rotate(1.1deg)}
+.paso-iman{
+  position:absolute;top:26px;width:30px;height:30px;border-radius:50%;z-index:2;
+  background:var(--estado);
+  box-shadow:inset -4px -5px 8px rgba(0,0,0,.28),inset 4px 4px 7px rgba(255,255,255,.55),0 4px 8px rgba(90,55,35,.3);
+  display:flex;align-items:center;justify-content:center;
+  color:#FFF7F0;font-weight:800;font-size:.95rem;
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.6);
+}
+.paso:nth-child(odd) .paso-iman{right:-59px}
+.paso:nth-child(even) .paso-iman{left:-59px}
+.paso.abierto .paso-iman{transform:scale(1.3) rotate(-10deg)}
+.paso-tarjeta{
+  position:relative;background:var(--paper);border:2px solid #EFE2CF;border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.25),box-shadow .3s ease,border-color .3s ease;
+}
+.paso:nth-child(odd) .paso-tarjeta:hover{transform:rotate(0) translateY(-4px)}
+.paso:nth-child(even) .paso-tarjeta:hover{transform:rotate(0) translateY(-4px)}
+.paso.abierto .paso-tarjeta{transform:rotate(0);border-color:var(--estado);
+  box-shadow:0 18px 38px rgba(90,55,35,.2),0 4px 10px rgba(90,55,35,.12)}
+.paso-boton{
+  display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  background:none;border:none;padding:20px 22px 18px;margin:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.paso-boton:focus-visible{outline:3px solid var(--magenta);outline-offset:-3px;border-radius:var(--radius)}
+.paso-cabecera{display:flex;align-items:flex-start;gap:12px}
+.paso-emoji{font-size:1.9rem;line-height:1.15;flex:none;transition:transform .3s cubic-bezier(.2,.9,.3,1.6)}
+.paso-boton:hover .paso-emoji{transform:translateY(-3px) rotate(-8deg) scale(1.12)}
+.paso-titulo{font-size:1.18rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.paso-resumen{display:block;color:var(--muted);margin:6px 0 0;font-size:.98rem}
+.paso-etiqueta{
+  display:inline-block;margin-top:12px;font-size:.8rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--estado);background:var(--estado-fondo);
+  border-radius:999px;padding:4px 12px;
+}
+.paso-flecha{margin-left:auto;flex:none;font-weight:800;color:var(--muted);
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.paso.abierto .paso-flecha{transform:rotate(180deg)}
+
+/* Detalle que se despliega sin recargar. */
+.paso-detalle{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.9,.3,1)}
+.paso.abierto .paso-detalle{grid-template-rows:1fr}
+.paso-detalle-interior{overflow:hidden;min-height:0}
+.paso-detalle-cuerpo{padding:2px 22px 22px;animation:aparecer .45s ease both}
+.paso-detalle-cuerpo p{color:var(--muted)}
+.paso-detalle-cuerpo ul{margin:.4em 0;padding-left:1.2em;color:var(--muted)}
+.paso-detalle-cuerpo li{margin:.3em 0}
+.paso-foto{margin:14px auto 4px;max-width:210px;text-align:center}
+.paso-foto img{
+  display:block;width:100%;height:auto;border-radius:18px;
+  border:3px solid #EFE2CF;box-shadow:var(--shadow);transform:rotate(-1.4deg);
+}
+.paso-foto figcaption{color:var(--muted);font-size:.88rem;margin-top:9px}
+.paso-polaroid{
+  margin:14px auto 4px;max-width:210px;background:#fff;border:2px solid #EFE2CF;
+  border-radius:8px;box-shadow:var(--shadow);padding:16px 16px 12px;transform:rotate(1.6deg);
+  text-align:center;
+}
+.paso-polaroid .grande{font-size:3.4rem;line-height:1.25;display:block;
+  background:var(--estado-fondo);border-radius:6px;padding:18px 0}
+.paso-polaroid figcaption{color:var(--muted);font-size:.88rem;margin-top:10px;font-style:italic}
+.paso-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.paso-nav button{
+  font:inherit;font-weight:800;color:var(--ink);cursor:pointer;
+  background:#FFF6E8;border:2px solid #E7D8C4;border-radius:999px;padding:9px 16px;min-height:44px;
+  box-shadow:0 3px 0 #E0CDB2;transition:transform .18s ease,box-shadow .18s ease;
+}
+.paso-nav button:hover:not(:disabled){transform:translateY(-2px)}
+.paso-nav button:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+.paso-nav button:disabled{opacity:.38;cursor:default;box-shadow:none}
+.paso-nav .siguiente{background:var(--magenta);border-color:var(--magenta);color:#FFF7F0;box-shadow:0 3px 0 #8E2A47}
+.paso-nav .siguiente:disabled{background:#FFF6E8;border-color:#E7D8C4;color:var(--ink)}
+
+@media(max-width:700px){
+  .puerta{padding:34px 16px 30px;border-radius:26px}
+  .camino::before{left:21px}
+  .paso{width:auto;margin:0 0 24px 52px}
+  .paso:nth-child(odd),.paso:nth-child(even){margin-left:52px;margin-right:0}
+  .paso:nth-child(odd) .paso-iman,.paso:nth-child(even) .paso-iman{left:-46px;right:auto}
+  .paso-boton{padding:18px 18px 16px}
+  .paso-detalle-cuerpo{padding:2px 18px 20px}
+  .paso-nav button{padding:9px 13px;font-size:.94rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .paso-detalle,.progreso-barra,.paso-iman,.paso-flecha,.paso-tarjeta{transition:none}
+  .paso-detalle-cuerpo{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="marca">
+    <img class="logo-img" src="img/logo.png" alt="" width="1024" height="1024">
+    <p class="logo">Chupieditor<span class="dot">.</span></p>
+  </div>
+  <p class="tagline">Tu cámara desechable en el móvil. Fotos con alma de carrete, guardadas en tu nevera.</p>
+  <nav class="paginas" aria-label="Páginas de Chupieditor"><a class="btn" href="index.html"><span class="iman" style="background:#C93B4E"></span>Inicio</a><a class="btn" href="como-funciona.html"><span class="iman" style="background:#3E6FB5"></span>Cómo funciona</a><a class="btn" href="editor.html"><span class="iman" style="background:#2E7D74"></span>Editor</a><a class="btn" href="compartir.html"><span class="iman" style="background:#E3A72F"></span>Compartir</a><a class="btn" href="versiones.html"><span class="iman" style="background:#4E8A5A"></span>Versiones</a><a class="btn" href="descargar.html"><span class="iman" style="background:#B83A5E"></span>Descargar</a></nav>
+</header>
+<main>
+
+<section class="hero">
+  <h1>🧲 El roadmap, pegado en la nevera</h1>
+  <p>El camino de Chupieditor paso a paso: lo que ya está hecho y lo que viene. Sin fechas ni promesas; cuando una cosa esté, saldrá en su versión. Toca cada imán para ver el detalle.</p>
+  <div class="leyenda" aria-label="Estados del roadmap">
+    <span class="estado-hecho"><i></i>Hecho</span>
+    <span class="estado-proximo"><i></i>Próximo paso</span>
+    <span class="estado-adelante"><i></i>Más adelante</span>
+    <span class="estado-estudio"><i></i>En estudio</span>
+  </div>
+  <div class="progreso-zona">
+    <p class="progreso-texto" id="progreso-texto">2 de 9 pasos ya están en la nevera</p>
+    <div class="progreso" role="progressbar" aria-label="Pasos completados del roadmap" aria-valuemin="0" aria-valuemax="9" aria-valuenow="2" id="progreso">
+      <div class="progreso-barra" id="progreso-barra"></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" aria-label="Pasos del roadmap">
+<div class="puerta">
+<ol class="camino" id="camino">
+
+  <li class="paso estado-hecho">
+    <span class="paso-iman" aria-hidden="true">✓</span>
+    <article class="paso-tarjeta">
+      <button class="paso-boton" type="button" aria-expanded="false" aria-controls="detalle-v08" id="boton-v08">
+        <span class="paso-cabecera">
+          <span class="paso-emoji" aria-hidden="true">🎉</span>
+          <span class="paso-titulo">v0.8 · Primera versión pública</span>
+          <span class="paso-flecha" aria-hidden="true">▾</span>
+        </span>
+        <span class="paso-resumen">La nevera, el carrete y el congelador llegan al móvil.</span>
+        <span class="paso-etiqueta">✅ Hecho</span>
+      </button>
+      <div class="paso-detalle" id="detalle-v08" role="region" aria-labelledby="boton-v08">
+        <div class="paso-detalle-interior"><div class="paso-detalle-cuerpo">
+          <p>La primera Chupieditor que se pudo descargar: todo local, sin cuenta y sin nube.</p>
+          <ul>
+            <li>La nevera con tus fotos pegadas con imanes.</li>
+            <li>Cámara desechable, carrete y congelador.</li>
+            <li>12 películas y editor completo.</li>
+            <li>Racha diaria con widgets.</li>
+            <li>Álbumes y muros compartidos por QR o archivo .chupi.</li>
+            <li>Aviso cuando sale una versión nueva, y esta web con su editor para PC.</li>
+          </ul>
+          <figure class="paso-foto">
+            <img src="img/nevera.png" alt="Pantalla principal de Chupieditor: la nevera con fotos pegadas con imanes" width="1080" height="2207" loading="lazy" decoding="async">
+            <figcaption>La puerta de la nevera, tal cual salió.</figcaption>
+          </figure>
+        </div></div>
+      </div>
+    </article>
+  </li>
+
+  <li class="paso estado-hecho">
+    <span class="paso-iman" aria-hidden="true">✓</span>
+    <article class="paso-tarjeta">
+      <button class="paso-boton" type="button" aria-expanded="false" aria-controls="detalle-v09" id="boton-v09">
+        <span class="paso-cabecera">
+          <span class="paso-emoji" aria-hidden="true">🔔</span>
+          <span class="paso-titulo">v0.9 · Notificaciones y marco de fecha</span>
+          <span class="paso-flecha" aria-hidden="true">▾</span>
+        </span>
+        <span class="paso-resumen">La versión actual: ahora las notificaciones llegan, y con logo.</span>
+        <span class="paso-etiqueta">✅ Hecho</span>
+      </button>
+      <div class="paso-detalle" id="detalle-v09" role="region" aria-labelledby="boton-v09">
+        <div class="paso-detalle-interior"><div class="paso-detalle-cuerpo">
+          <p><strong>Nuevo:</strong> revelado con sonido y vibración de laboratorio, marco «Fecha a mano», disparar con los botones de volumen, «Caducada de la semana» y gestión de álbumes.</p>
+          <p><strong>Corregido:</strong> las notificaciones, el borrado con confirmación, la vuelta a la nevera tras editar y los carretes completos fuera de la puerta.</p>
+          <figure class="paso-foto">
+            <img src="img/edicion.png" alt="El editor de Chupieditor con sus películas y ajustes" width="1080" height="2214" loading="lazy" decoding="async">
+            <figcaption>El editor, con el marco «Fecha a mano» ya dentro.</figcaption>
+          </figure>
+          <p>El detalle completo está en <a href="versiones.html"><strong>Versiones</strong></a>.</p>
+        </div></div>
+      </div>
+    </article>
+  </li>
+
+  <li class="paso estado-proximo">
+    <span class="paso-iman" aria-hidden="true">3</span>
+    <article class="paso-tarjeta">
+      <button class="paso-boton" type="button" aria-expanded="false" aria-controls="detalle-fiesta" id="boton-fiesta">
+        <span class="paso-cabecera">
+          <span class="paso-emoji" aria-hidden="true">🎊</span>
+          <span class="paso-titulo">Carrete de fiesta por QR</span>
+          <span class="paso-flecha" aria-hidden="true">▾</span>
+        </span>
+        <span class="paso-resumen">Un carrete compartido que se revela a la vez, con cuenta atrás.</span>
+        <span class="paso-etiqueta">🚧 Próximo paso</span>
+      </button>
+      <div class="paso-detalle" id="detalle-fiesta" role="region" aria-labelledby="boton-fiesta">
+        <div class="paso-detalle-interior"><div class="paso-detalle-cuerpo">
+          <p>Enseñas un QR, tus amigos se unen al carrete de la fiesta y cada uno dispara sin ver las fotos de los demás. Cuando llega la cuenta atrás, se revela todo a la vez, como abrir el sobre del laboratorio entre todos.</p>
+          <p>Sin cuentas y sin nube, como siempre: el QR lleva lo justo para unirse y el carrete vive en los móviles.</p>
+          <figure class="paso-polaroid">
+            <span class="grande" aria-hidden="true">🎊</span>
+            <figcaption>todavía sin revelar…</figcaption>
+          </figure>
+        </div></div>
+      </div>
+    </article>
+  </li>
+
+  <li class="paso estado-proximo">
+    <span class="paso-iman" aria-hidden="true">4</span>
+    <article class="paso-tarjeta">
+      <button class="paso-boton" type="button" aria-expanded="false" aria-controls="detalle-estadisticas" id="boton-estadisticas">
+        <span class="paso-cabecera">
+          <span class="paso-emoji" aria-hidden="true">📈</span>
+          <span class="paso-titulo">Estadísticas de racha</span>
+          <span class="paso-flecha" aria-hidden="true">▾</span>
+        </span>
+        <span class="paso-resumen">Tu constancia de un vistazo, sin convertirlo en una obligación.</span>
+        <span class="paso-etiqueta">🚧 Próximo paso</span>
+      </button>
+      <div class="paso-detalle" id="detalle-estadisticas" role="region" aria-labelledby="boton-estadisticas">
+        <div class="paso-detalle-interior"><div class="paso-detalle-cuerpo">
+          <p>Ver cómo va tu racha más allá de la llama de hoy: tus mejores semanas, tus meses con más fotos y ese tipo de cosas que apetece mirar de vez en cuando.</p>
+          <p>Sin rankings ni presión: la racha es para ti, no contra nadie.</p>
+          <figure class="paso-polaroid">
+            <span class="grande" aria-hidden="true">📈</span>
+            <figcaption>la llama, contada con calma</figcaption>
+          </figure>
+        </div></div>
+      </div>
+    </article>
+  </li>
+
+  <li class="paso estado-proximo">
+    <span class="paso-iman" aria-hidden="true">5</span>
+    <article class="paso-tarjeta">
+      <button class="paso-boton" type="button" aria-expanded="false" aria-controls="detalle-widget" id="boton-widget">
+        <span class="paso-cabecera">
+          <span class="paso-emoji" aria-hidden="true">🖼️</span>
+          <span class="paso-titulo">Widget de la nevera</span>
+          <span class="paso-flecha" aria-hidden="true">▾</span>
+        </span>
+        <span class="paso-resumen">La última foto pegada en tu pantalla de inicio.</span>
+        <span class="paso-etiqueta">🚧 Próximo paso</span>
+      </button>
+      <div class="paso-detalle" id="detalle-widget" role="region" aria-labelledby="boton-widget">
+        <div class="paso-detalle-interior"><div class="paso-detalle-cuerpo">
+          <p>Un widget que enseña tu nevera tal cual está, o tu última foto con su imán, sin abrir la app. Como pasar por la cocina y verla de reojo.</p>
+          <figure class="paso-polaroid">
+            <span class="grande" aria-hidden="true">🧲</span>
+            <figcaption>un imán en la pantalla de inicio</figcaption>
+          </figure>
+        </div></div>
+      </div>
+    </article>
+  </li>
+
+  <li class="paso estado-adelante">
+    <span class="paso-iman" aria-hidden="true">6</span>
+    <article class="paso-tarjeta">
+      <button class="paso-boton" type="button" aria-expanded="false" aria-controls="detalle-bloquear" id="boton-bloquear">
+        <span class="paso-cabecera">
+          <span class="paso-emoji" aria-hidden="true">🔐</span>
+          <span class="paso-titulo">Bloquear la app</span>
+          <span class="paso-flecha" aria-hidden="true">▾</span>
+        </span>
+        <span class="paso-resumen">Huella o PIN para abrir Chupieditor.</span>
+        <span class="paso-etiqueta">🔭 Más adelante</span>
+      </button>
+      <div class="paso-detalle" id="detalle-bloquear" role="region" aria-labelledby="boton-bloquear">
+        <div class="paso-detalle-interior"><div class="paso-detalle-cuerpo">
+          <p>Un bloqueo opcional con la huella o el PIN del móvil, para que tu nevera sea solo tuya aunque prestes el teléfono.</p>
+          <figure class="paso-polaroid">
+            <span class="grande" aria-hidden="true">🔐</span>
+            <figcaption>la puerta, con llave</figcaption>
+          </figure>
+        </div></div>
+      </div>
+    </article>
+  </li>
+
+  <li class="paso estado-adelante">
+    <span class="paso-iman" aria-hidden="true">7</span>
+    <article class="paso-tarjeta">
+      <button class="paso-boton" type="button" aria-expanded="false" aria-controls="detalle-diario" id="boton-diario">
+        <span class="paso-cabecera">
+          <span class="paso-emoji" aria-hidden="true">📓</span>
+          <span class="paso-titulo">Diario con fotos</span>
+          <span class="paso-flecha" aria-hidden="true">▾</span>
+        </span>
+        <span class="paso-resumen">Una entrada breve junto a la foto del día.</span>
+        <span class="paso-etiqueta">🔭 Más adelante</span>
+      </button>
+      <div class="paso-detalle" id="detalle-diario" role="region" aria-labelledby="boton-diario">
+        <div class="paso-detalle-interior"><div class="paso-detalle-cuerpo">
+          <p>Escribir dos líneas junto a la foto de cada día y poder volver a leerlas con la foto delante, como el reverso de una foto impresa de las de antes.</p>
+          <figure class="paso-polaroid">
+            <span class="grande" aria-hidden="true">📓</span>
+            <figcaption>detrás de cada foto, su historia</figcaption>
+          </figure>
+        </div></div>
+      </div>
+    </article>
+  </li>
+
+  <li class="paso estado-adelante">
+    <span class="paso-iman" aria-hidden="true">8</span>
+    <article class="paso-tarjeta">
+      <button class="paso-boton" type="button" aria-expanded="false" aria-controls="detalle-musiquita" id="boton-musiquita">
+        <span class="paso-cabecera">
+          <span class="paso-emoji" aria-hidden="true">🎵</span>
+          <span class="paso-titulo">Musiquita de bienvenida</span>
+          <span class="paso-flecha" aria-hidden="true">▾</span>
+        </span>
+        <span class="paso-resumen">La configuración inicial, con su música compuesta en casa.</span>
+        <span class="paso-etiqueta">🔭 Más adelante</span>
+      </button>
+      <div class="paso-detalle" id="detalle-musiquita" role="region" aria-labelledby="boton-musiquita">
+        <div class="paso-detalle-interior"><div class="paso-detalle-cuerpo">
+          <p>Que la primera vez que abres Chupieditor suene una musiquita de verdad, grabada en casa, mientras montas tu nevera. Con su botón de silencio, faltaría más.</p>
+          <p>Este paso espera a que la música esté grabada: no vale cualquier sintonía de librería.</p>
+          <figure class="paso-polaroid">
+            <span class="grande" aria-hidden="true">🎵</span>
+            <figcaption>pendiente de grabarla…</figcaption>
+          </figure>
+        </div></div>
+      </div>
+    </article>
+  </li>
+
+  <li class="paso estado-estudio">
+    <span class="paso-iman" aria-hidden="true">?</span>
+    <article class="paso-tarjeta">
+      <button class="paso-boton" type="button" aria-expanded="false" aria-controls="detalle-play" id="boton-play">
+        <span class="paso-cabecera">
+          <span class="paso-emoji" aria-hidden="true">🏪</span>
+          <span class="paso-titulo">Publicar en Google Play</span>
+          <span class="paso-flecha" aria-hidden="true">▾</span>
+        </span>
+        <span class="paso-resumen">Valorando si compensa frente a descargar el APK desde aquí.</span>
+        <span class="paso-etiqueta">🤔 En estudio</span>
+      </button>
+      <div class="paso-detalle" id="detalle-play" role="region" aria-labelledby="boton-play">
+        <div class="paso-detalle-interior"><div class="paso-detalle-cuerpo">
+          <p>Estar en la tienda haría la instalación más fácil y quitaría el aviso de Play Protect. A cambio, la tienda pide su cuenta de desarrollador, su revisión y sus reglas.</p>
+          <p>De momento se descarga desde <a href="descargar.html"><strong>la web</strong></a> y desde GitHub, y funciona igual de bien. Si algún día compensa, se anunciará aquí.</p>
+          <figure class="paso-polaroid">
+            <span class="grande" aria-hidden="true">🏪</span>
+            <figcaption>la duda sigue en la puerta</figcaption>
+          </figure>
+        </div></div>
+      </div>
+    </article>
+  </li>
+
+</ol>
+</div>
+</section>
+
+<div class="nota">
+  <h3>🧲 La idea de siempre</h3>
+  <p>La lista de cada versión se va cerrando antes de construirla; lo que entre, entrará porque encaja con la idea de siempre: <strong>todo local, sin cuenta y sin nube</strong>. El mismo roadmap, en texto, vive en <a href="https://github.com/aaalvar/chupieditor/blob/main/ROADMAP.md"><strong>GitHub</strong></a>.</p>
+</div>
+
+</main>
+<footer>
+  <hr class="raya">
+  <nav class="paginas" aria-label="Páginas de Chupieditor"><a class="btn" href="index.html"><span class="iman" style="background:#C93B4E"></span>Inicio</a><a class="btn" href="como-funciona.html"><span class="iman" style="background:#3E6FB5"></span>Cómo funciona</a><a class="btn" href="editor.html"><span class="iman" style="background:#2E7D74"></span>Editor</a><a class="btn" href="compartir.html"><span class="iman" style="background:#E3A72F"></span>Compartir</a><a class="btn" href="versiones.html"><span class="iman" style="background:#4E8A5A"></span>Versiones</a><a class="btn" href="descargar.html"><span class="iman" style="background:#B83A5E"></span>Descargar</a></nav>
+  <p class="firma">Chupieditor · Todo local, sin cuenta y sin nube. Tus fotos son tuyas.</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var pasos = Array.prototype.slice.call(document.querySelectorAll(".paso"));
+  var barra = document.getElementById("progreso-barra");
+  var texto = document.getElementById("progreso-texto");
+  var progreso = document.getElementById("progreso");
+  var hechos = pasos.filter(function (p) { return p.classList.contains("estado-hecho"); }).length;
+  var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function pintarProgreso(indice) {
+    var porcentaje = pasos.length > 1 ? (indice / (pasos.length - 1)) * 100 : 100;
+    barra.style.width = porcentaje + "%";
+    texto.textContent = "Paso " + (indice + 1) + " de " + pasos.length +
+      " · " + hechos + " ya están en la nevera";
+    progreso.setAttribute("aria-valuenow", String(hechos));
+  }
+
+  function abrir(indice, enfocar) {
+    pasos.forEach(function (paso, i) {
+      var abierto = i === indice;
+      paso.classList.toggle("abierto", abierto);
+      paso.querySelector(".paso-boton").setAttribute("aria-expanded", abierto ? "true" : "false");
+    });
+    pintarProgreso(indice);
+    if (enfocar) {
+      var boton = pasos[indice].querySelector(".paso-boton");
+      boton.focus({ preventScroll: true });
+      pasos[indice].scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth", block: "center" });
+    }
+  }
+
+  pasos.forEach(function (paso, indice) {
+    paso.querySelector(".paso-boton").addEventListener("click", function () {
+      if (paso.classList.contains("abierto")) {
+        paso.classList.remove("abierto");
+        paso.querySelector(".paso-boton").setAttribute("aria-expanded", "false");
+        texto.textContent = hechos + " de " + pasos.length + " pasos ya están en la nevera";
+        barra.style.width = (hechos / pasos.length * 100) + "%";
+      } else {
+        abrir(indice, false);
+      }
+    });
+
+    /* Botones de anterior/siguiente dentro de cada detalle. */
+    var cuerpo = paso.querySelector(".paso-detalle-cuerpo");
+    var nav = document.createElement("div");
+    nav.className = "paso-nav";
+    var anterior = document.createElement("button");
+    anterior.type = "button";
+    anterior.textContent = "← Anterior";
+    anterior.disabled = indice === 0;
+    anterior.addEventListener("click", function () { abrir(indice - 1, true); });
+    var siguiente = document.createElement("button");
+    siguiente.type = "button";
+    siguiente.className = "siguiente";
+    siguiente.textContent = indice === pasos.length - 1 ? "Fin del camino 🧲" : "Siguiente paso →";
+    siguiente.disabled = indice === pasos.length - 1;
+    siguiente.addEventListener("click", function () { abrir(indice + 1, true); });
+    nav.appendChild(anterior);
+    nav.appendChild(siguiente);
+    cuerpo.appendChild(nav);
+  });
+
+  /* Al entrar, el camino se pega hasta el último paso hecho
+     y ese paso queda abierto: es donde está la nevera hoy. */
+  var ultimoHecho = Math.max(hechos - 1, 0);
+  barra.style.width = "0";
+  window.requestAnimationFrame(function () {
+    window.requestAnimationFrame(function () { abrir(ultimoHecho, false); });
+  });
+})();
+</script>
+<script src="animaciones.js" defer></script>
+</body>
+</html>

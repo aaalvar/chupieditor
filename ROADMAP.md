@@ -7,7 +7,7 @@
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)](https://github.com/aaalvar/chupieditor/releases)
 [![Sin nube](https://img.shields.io/badge/sin%20nube-todo%20local-7b5ea7)](https://chupieditor.bofiusfai.com/descargar.html#seguridad)
 
-Hacia dónde va Chupieditor, **sin fechas ni promesas**: cuando una cosa esté, saldrá en su versión y se anunciará en la web.
+Hacia dónde va Chupieditor, **sin fechas ni promesas**: cuando una cosa esté, saldrá en su versión y se anunciará en la web. También está en la web como [roadmap interactivo](https://chupieditor.bofiusfai.com/roadmap.html), pegado en la nevera paso a paso.
 
 ```mermaid
 timeline

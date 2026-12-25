@@ -9,7 +9,7 @@
 
 Tu cámara desechable en el móvil. Fotos con alma de carrete, guardadas en tu nevera.
 
-**[🌐 Web](https://chupieditor.bofiusfai.com)** · **[⬇️ Descargar la app](https://github.com/aaalvar/chupieditor/releases)** · **[🎞️ Probar el editor en la web](https://chupieditor.bofiusfai.com/editor.html)** · **[📚 Wiki](https://github.com/aaalvar/chupieditor/wiki)** · **[🗺️ Roadmap](ROADMAP.md)**
+**[🌐 Web](https://chupieditor.bofiusfai.com)** · **[⬇️ Descargar la app](https://github.com/aaalvar/chupieditor/releases)** · **[🎞️ Probar el editor en la web](https://chupieditor.bofiusfai.com/editor.html)** · **[📚 Wiki](https://github.com/aaalvar/chupieditor/wiki)** · **[🗺️ Roadmap interactivo](https://chupieditor.bofiusfai.com/roadmap.html)**
 
 ## 📸 Así se ve
 
@@ -84,4 +84,4 @@ Aquí vive la **web de Chupieditor** (las páginas que ves en [chupieditor.bofiu
 
 La nevera, cámara desechable, congelador, películas, editor, racha, álbumes por QR y `.chupi`, y aviso de nueva versión.
 
-El detalle de cada versión está en la web: [Versiones](https://chupieditor.bofiusfai.com/versiones.html). Y lo que viene, en el [roadmap](ROADMAP.md).
+El detalle de cada versión está en la web: [Versiones](https://chupieditor.bofiusfai.com/versiones.html). Y lo que viene, en el [roadmap interactivo](https://chupieditor.bofiusfai.com/roadmap.html) (también en texto, en [ROADMAP.md](ROADMAP.md)).
