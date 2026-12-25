@@ -4,7 +4,7 @@
 
 Tu cámara desechable en el móvil. Fotos con alma de carrete, guardadas en tu nevera.
 
-**[Web](https://chupieditor.bofiusfai.com)** · **[Descargar la app](https://github.com/aaalvar/chupieditor/releases)** · **[Probar el editor en la web](https://chupieditor.bofiusfai.com/editor.html)** · **[Wiki](https://github.com/aaalvar/chupieditor/wiki)**
+**[Web](https://chupieditor.bofiusfai.com)** · **[Descargar la app](https://github.com/aaalvar/chupieditor/releases)** · **[Probar el editor en la web](https://chupieditor.bofiusfai.com/editor.html)** · **[Wiki](https://github.com/aaalvar/chupieditor/wiki)** · **[Roadmap](ROADMAP.md)**
 
 ## Qué es
 
@@ -46,6 +46,7 @@ Aquí vive la **web de Chupieditor** (las páginas que ves en [chupieditor.bofiu
 
 ## Versiones
 
+- **v0.9** · La actual. Nuevo: revelado con sonido y vibración de laboratorio, marco «Fecha a mano», disparar con botones de volumen, «Caducada de la semana», gestionar álbumes (renombrar/borrar) y enlaces a GitHub y la web en «Sobre esta aplicación». Corregido: notificaciones que llegan y con logo (fuera la del reto del día), preguntar antes de borrar, al editar una foto vuelve a la nevera, carretes completos fuera de la nevera y aviso al compartir por QR recomendando `.chupi` en álbumes grandes.
 - **v0.8** · Primera versión pública: nevera, cámara desechable, congelador, películas, editor, racha, álbumes por QR y `.chupi`, y aviso de nueva versión.
 
-El detalle de cada versión está en la web: [Versiones](https://chupieditor.bofiusfai.com/versiones.html).
+El detalle de cada versión está en la web: [Versiones](https://chupieditor.bofiusfai.com/versiones.html). Lo que viene después, en el [roadmap](ROADMAP.md).

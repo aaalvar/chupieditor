@@ -163,6 +163,10 @@ ul.lista li:nth-child(5)::before{background:var(--red)}
 .version .num{flex:none;background:var(--rose);color:var(--magenta);font-weight:800;font-size:1.25rem;
   border-radius:16px;padding:10px 16px;min-width:78px;text-align:center}
 .version p{color:var(--muted);margin:.15em 0 0}
+.version{align-items:flex-start}
+.version h4{margin:.9em 0 .3em}
+.version ul{margin:.2em 0;padding-left:1.2em;color:var(--muted)}
+.version li{margin:.25em 0}
 
 /* ---------- Captura interactiva de la nevera ---------- */
 .foto-interactiva-zona{display:grid;grid-template-columns:minmax(280px,400px) 1fr;gap:34px;align-items:center;margin-top:24px}
