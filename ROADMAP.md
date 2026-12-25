@@ -11,6 +11,8 @@ Hacia dónde va Chupieditor, **sin fechas ni promesas**: cuando una cosa esté, 
 
 *El roadmap puede cambiar: pueden añadirse funciones nuevas no planeadas inicialmente.*
 
+![Roadmap de Chupieditor](img/roadmap.png)
+
 ```mermaid
 timeline
     title El camino hasta ahora
