@@ -85,3 +85,5 @@ Aquí vive la **web de Chupieditor** (las páginas que ves en [chupieditor.bofiu
 La nevera, cámara desechable, congelador, películas, editor, racha, álbumes por QR y `.chupi`, y aviso de nueva versión.
 
 El detalle de cada versión está en la web: [Versiones](https://chupieditor.bofiusfai.com/versiones.html). Y lo que viene, en el [roadmap interactivo](https://chupieditor.bofiusfai.com/roadmap.html) (también en texto, en [ROADMAP.md](ROADMAP.md)).
+
+![Roadmap de Chupieditor](img/roadmap.png)
