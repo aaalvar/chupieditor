@@ -13,21 +13,6 @@ Hacia dónde va Chupieditor, **sin fechas ni promesas**: cuando una cosa esté, 
 
 ![Roadmap de Chupieditor](img/roadmap.png)
 
-```mermaid
-timeline
-    title El camino hasta ahora
-    v0.8 : Primera versión pública
-         : Nevera, carrete y congelador
-         : Web con editor y dominio propio
-    v0.9 : Notificaciones arregladas
-         : Marco «Fecha a mano» y caducada semanal
-         : Disparar con volumen
-    Próximos pasos : Carrete de fiesta por QR
-                   : Estadísticas de racha
-                   : Widget de la nevera
-    Más adelante : Bloquear la app
-                 : Diario con fotos
-```
 
 ---
 
