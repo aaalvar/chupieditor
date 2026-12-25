@@ -4,7 +4,7 @@
 
 Tu cámara desechable en el móvil. Fotos con alma de carrete, guardadas en tu nevera.
 
-**[Web](https://chupieditor.bofiusfai.com)** · **[Descargar la app](https://github.com/aaalvar/chupieditor/releases)** · **[Probar el editor en la web](https://chupieditor.bofiusfai.com/editor.html)**
+**[Web](https://chupieditor.bofiusfai.com)** · **[Descargar la app](https://github.com/aaalvar/chupieditor/releases)** · **[Probar el editor en la web](https://chupieditor.bofiusfai.com/editor.html)** · **[Wiki](https://github.com/aaalvar/chupieditor/wiki)**
 
 ## Qué es
 
