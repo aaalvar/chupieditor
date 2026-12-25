@@ -1,52 +1,87 @@
-# Chupieditor
+# 🧲 Chupieditor
 
 ![Chupieditor](img/og.png)
 
+[![Versión actual](https://img.shields.io/github/v/release/aaalvar/chupieditor?label=versi%C3%B3n&color=e4572e)](https://github.com/aaalvar/chupieditor/releases)
+[![Web](https://img.shields.io/badge/web-chupieditor.bofiusfai.com-2e86ab)](https://chupieditor.bofiusfai.com)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)](https://github.com/aaalvar/chupieditor/releases)
+[![Sin nube](https://img.shields.io/badge/sin%20nube-todo%20local-7b5ea7)](https://chupieditor.bofiusfai.com/descargar.html#seguridad)
+
 Tu cámara desechable en el móvil. Fotos con alma de carrete, guardadas en tu nevera.
 
-**[Web](https://chupieditor.bofiusfai.com)** · **[Descargar la app](https://github.com/aaalvar/chupieditor/releases)** · **[Probar el editor en la web](https://chupieditor.bofiusfai.com/editor.html)** · **[Wiki](https://github.com/aaalvar/chupieditor/wiki)** · **[Roadmap](ROADMAP.md)**
+**[🌐 Web](https://chupieditor.bofiusfai.com)** · **[⬇️ Descargar la app](https://github.com/aaalvar/chupieditor/releases)** · **[🎞️ Probar el editor en la web](https://chupieditor.bofiusfai.com/editor.html)** · **[📚 Wiki](https://github.com/aaalvar/chupieditor/wiki)** · **[🗺️ Roadmap](ROADMAP.md)**
 
-## Qué es
+## 📸 Así se ve
+
+| La nevera | Mis fotos |
+|---|---|
+| ![La nevera](img/nevera.png) | ![Mis fotos](img/misfotos.png) |
+| **El congelador** | **La racha** |
+| ![El congelador](img/congelador.png) | ![La racha](img/racha.png) |
+| **El editor** | **Social** |
+| ![El editor](img/edicion.png) | ![Social](img/social.png) |
+| **La ruleta** | **Widgets** |
+| ![La ruleta](img/ruleta.png) | ![Widgets](img/widgets.png) |
+
+## ✨ Qué es
 
 Chupieditor es una cámara desechable para Android con una idea sencilla: haces la foto, la revelas con su película y la pegas con un imán en la puerta de tu nevera. Sin cuenta, sin nube y sin subir tus fotos a ningún servidor: todo vive en tu móvil.
 
-![La nevera de Chupieditor](img/nevera.png)
+## 🎞️ Qué trae
 
-## Qué trae
+| | |
+|---|---|
+| 🧲 **La nevera** | Tu puerta con las fotos pegadas con imanes, lista para moverlas y mirarlas. |
+| 📷 **Cámara desechable** | Disparas y la foto espera en el carrete hasta que la revelas. |
+| 🧊 **El congelador** | Donde reposan las fotos que aún no quieres revelar. |
+| 🎞️ **12 películas** | Grano, color, fugas de luz y ese aire de carrete de verdad, más la «Caducada de la semana». |
+| 🛠️ **Editor completo** | Ajustes finos en modo Experto, marcos —incluido «Fecha a mano»— y exportación a tu galería. |
+| 🔥 **Racha diaria** | Una foto al día para mantener la nevera viva, con sus widgets. |
+| 👥 **Álbumes y muros** | Compartidos sin cuentas: por código QR o con un archivo `.chupi`. |
+| 💻 **Editor web** | El mismo editor en el PC, sin instalar nada, en [chupieditor.bofiusfai.com/editor.html](https://chupieditor.bofiusfai.com/editor.html). |
 
-- **La nevera**: tu puerta con las fotos pegadas con imanes, lista para moverlas y mirarlas.
-- **Cámara desechable**: disparas y la foto espera en el carrete hasta que la revelas.
-- **El congelador**: donde reposan las fotos que aún no quieres revelar.
-- **12 películas** con su carácter: grano, color, fugas de luz y ese aire de carrete de verdad.
-- **Editor completo**: ajustes finos en modo Experto, marcos, fechas y exportación a tu galería.
-- **Racha diaria**: una foto al día para mantener la nevera viva, con sus widgets.
-- **Álbumes y muros compartidos** sin cuentas: se pasan por código QR o con un archivo `.chupi`.
-- **Editor web**: el mismo editor en el PC, sin instalar nada, en [chupieditor.bofiusfai.com/editor.html](https://chupieditor.bofiusfai.com/editor.html).
+## 🔒 Privacidad
 
-## Privacidad
-
-- Tus fotos se guardan **solo en tu móvil**. No hay cuenta, ni servidor propio, ni nube.
-- Sin publicidad, sin analítica y sin rastreadores.
-- La única conexión automática es comprobar en GitHub si hay una versión nueva. Nada de fotos ni datos personales en esa comprobación.
-- Compartir es siempre cosa tuya: exportas, pasas un `.chupi` o enseñas un QR.
+- 📱 Tus fotos se guardan **solo en tu móvil**. No hay cuenta, ni servidor propio, ni nube.
+- 🚫 Sin publicidad, sin analítica y sin rastreadores.
+- 🔄 La única conexión automática es comprobar en GitHub si hay una versión nueva. Nada de fotos ni datos personales en esa comprobación.
+- 🤝 Compartir es siempre cosa tuya: exportas, pasas un `.chupi` o enseñas un QR.
 
 El apartado completo, sin vender humo, está en la web: [Seguridad y privacidad](https://chupieditor.bofiusfai.com/descargar.html#seguridad).
 
-## Descargar
+## ⬇️ Descargar
 
 La app se descarga desde [Releases](https://github.com/aaalvar/chupieditor/releases) de este repositorio. Necesitas Android 8.0 o superior.
 
-Como no está en Google Play, Android puede mostrar el aviso de Play Protect al instalarla. Es lo normal con cualquier app fuera de la tienda: descárgala solo desde la web oficial o desde aquí, y en el aviso pulsa «Más detalles» → «Instalar de todas formas».
+> ⚠️ Como no está en Google Play, Android puede mostrar el aviso de Play Protect al instalarla. Es lo normal con cualquier app fuera de la tienda: descárgala solo desde la web oficial o desde aquí, y en el aviso pulsa «Más detalles» → «Instalar de todas formas».
 
 La app avisa sola cuando sale una versión nueva.
 
-## Este repositorio
+## 🗂️ Este repositorio
 
 Aquí vive la **web de Chupieditor** (las páginas que ves en [chupieditor.bofiusfai.com](https://chupieditor.bofiusfai.com), servidas con GitHub Pages) y el **editor web**. La app de Android se publica como APK en [Releases](https://github.com/aaalvar/chupieditor/releases).
 
-## Versiones
+## 🏷️ Versiones
 
-- **v0.9** · La actual. Nuevo: revelado con sonido y vibración de laboratorio, marco «Fecha a mano», disparar con botones de volumen, «Caducada de la semana», gestionar álbumes (renombrar/borrar) y enlaces a GitHub y la web en «Sobre esta aplicación». Corregido: notificaciones que llegan y con logo (fuera la del reto del día), preguntar antes de borrar, al editar una foto vuelve a la nevera, carretes completos fuera de la nevera y aviso al compartir por QR recomendando `.chupi` en álbumes grandes.
-- **v0.8** · Primera versión pública: nevera, cámara desechable, congelador, películas, editor, racha, álbumes por QR y `.chupi`, y aviso de nueva versión.
+### 🔔 v0.9 · La actual
 
-El detalle de cada versión está en la web: [Versiones](https://chupieditor.bofiusfai.com/versiones.html). Lo que viene después, en el [roadmap](ROADMAP.md).
+**Nuevo**
+- Revelado con sonido y vibración de laboratorio.
+- Marco «Fecha a mano» tipo polaroid.
+- Disparar con los botones de volumen.
+- «Caducada de la semana»: una película caducada distinta cada semana.
+- Álbumes: renombrar y borrar desde «Gestionar».
+- Enlaces a GitHub y a la web en «Sobre esta aplicación».
+
+**Corregido**
+- Las notificaciones ahora llegan, con logo, y fuera la del reto del día.
+- Preguntar antes de borrar fotos, copias y exposiciones.
+- Al terminar de editar una foto, vuelve a la nevera y se pega en la puerta.
+- Los carretes completos ya no se añaden a la nevera.
+- Aviso al compartir por QR: para álbumes grandes, mejor el formato .chupi.
+
+### 🎉 v0.8 · Primera versión
+
+La nevera, cámara desechable, congelador, películas, editor, racha, álbumes por QR y `.chupi`, y aviso de nueva versión.
+
+El detalle de cada versión está en la web: [Versiones](https://chupieditor.bofiusfai.com/versiones.html). Y lo que viene, en el [roadmap](ROADMAP.md).
