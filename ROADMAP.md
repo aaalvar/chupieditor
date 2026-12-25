@@ -9,6 +9,8 @@
 
 Hacia dónde va Chupieditor, **sin fechas ni promesas**: cuando una cosa esté, saldrá en su versión y se anunciará en la web. También está en la web como [roadmap interactivo](https://chupieditor.bofiusfai.com/roadmap.html), pegado en la nevera paso a paso.
 
+*El roadmap puede cambiar: pueden añadirse funciones nuevas no planeadas inicialmente.*
+
 ```mermaid
 timeline
     title El camino hasta ahora
