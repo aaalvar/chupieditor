@@ -21,6 +21,7 @@ Hacia dónde va Chupieditor, **sin fechas ni promesas**: cuando una cosa esté, 
 | | Qué | Detalle |
 |---|---|---|
 | 🎉 | **v0.8** · Primera versión pública | La nevera, cámara desechable y carrete, el congelador, 12 películas, editor completo, racha diaria con widgets, álbumes y muros por QR o archivo `.chupi`, y aviso de nueva versión. Todo local, sin cuenta y sin nube. |
+| 🧲 | **v1.0** · La nevera se queda quieta | Estadísticas de racha por días, 52 logros, nevera con 3 fotos fijas rotando, recap-nevera interactivo con aviso, novedades al actualizar y cuatro películas nuevas. Fuera el QR, .chupi como documento, notificaciones reales y Modo rendimiento. |
 | 🔔 | **v0.9** · La de las notificaciones | Revelado de laboratorio, marco «Fecha a mano», disparar con volumen, «Caducada de la semana» y gestión de álbumes. Corregidas las notificaciones, el borrado con confirmación, la vuelta a la nevera tras editar y los carretes fuera de la puerta. |
 | 🌐 | **La web** | [chupieditor.bofiusfai.com](https://chupieditor.bofiusfai.com) con editor para PC, apartado de seguridad y privacidad, SEO hecho e indexación solicitada a Google. |
 | 📚 | **Este repositorio** | README, [wiki](https://github.com/aaalvar/chupieditor/wiki) y este roadmap. |

@@ -63,7 +63,33 @@ Aquí vive la **web de Chupieditor** (las páginas que ves en [chupieditor.bofiu
 
 ## 🏷️ Versiones
 
-### 🔔 v0.9 · La actual
+### 🧲 v1.0 · La actual
+
+**Nuevo**
+
+- Estadísticas de racha con calendario: toca cada día y mira sus fotos, películas y horas
+- 52 logros con animación al desbloquearlos y progreso en la rejilla
+- La nevera enseña 3 fotos fijas que van rotando, sin tapar el calendario
+- En Social, tocar tu racha abre tus estadísticas
+- Recap nuevo: abre la nevera de tu semana o tu mes, con su imán de racha en la puerta, ticket de revelado y aviso cuando se abre
+- En el recap, los días van en vertical: toca un día y mira sus fotos
+- La guía de la nevera responde a tu dedo al deslizar, con su ✓ al salir el gesto
+- Aviso de novedades al actualizar, también en Ajustes → Sobre esta aplicación
+- Cuatro películas nuevas: Neón, Carbón, Miel y Piscina
+
+**Corregido**
+
+- Notificaciones con el icono de la cámara y permiso de verdad
+- Fuera el QR: todo viaja en archivos .chupi
+- Los .chupi se comparten como documento, también por WhatsApp
+- Rendimiento mejorado y Modo rendimiento en Ajustes
+- La prueba de notificación ahora llega de verdad al móvil
+- Archivos .chupi más claros si están dañados o son de otra versión
+- Deslizar la nevera funciona también empezando encima de una foto, y las 3 quedan mejor repartidas
+- El recap se puede cerrar con el botón de abajo
+- El carrete ya no carga Flash por defecto: recuerda tu última película y, si no hay ninguna, arranca en Soft
+
+### 🔔 v0.9
 
 **Nuevo**
 - Revelado con sonido y vibración de laboratorio.
