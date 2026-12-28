@@ -34,7 +34,7 @@ Chupieditor es una cámara desechable para Android con una idea sencilla: haces 
 | 🧲 **La nevera** | Tu puerta con las fotos pegadas con imanes, lista para moverlas y mirarlas. |
 | 📷 **Cámara desechable** | Disparas y la foto espera en el carrete hasta que la revelas. |
 | 🧊 **El congelador** | Donde reposan las fotos que aún no quieres revelar. |
-| 🎞️ **12 películas** | Grano, color, fugas de luz y ese aire de carrete de verdad, más la «Caducada de la semana». |
+| 🎞️ **12 películas** | Grano, color, fugas de luz y ese aire de carrete clásico, más la «Caducada de la semana». |
 | 🛠️ **Editor completo** | Ajustes finos en modo Experto, marcos —incluido «Fecha a mano»— y exportación a tu galería. |
 | 🔥 **Racha diaria** | Una foto al día para mantener la nevera viva, con sus widgets. |
 | 👥 **Álbumes y muros** | Compartidos sin cuentas: por código QR o con un archivo `.chupi`. |
@@ -63,7 +63,35 @@ Aquí vive la **web de Chupieditor** (las páginas que ves en [chupieditor.bofiu
 
 ## 🏷️ Versiones
 
-### 🧲 v1.0 · La actual
+### 🧲 v1.1 · La actual · Menos texto, más nevera
+
+**Nuevo**
+
+- Editor visual: foto protagonista y películas con nombre
+- Ruleta de películas con sonidito
+- Mosaicos con tus fotos exportadas, fecha y marca opcionales
+- Disparar viendo o sin ver, y cámara en Nueva foto
+- Widgets de nevera, racha y nueva foto
+- Estadísticas de racha y compartir la nevera
+- Sonidos en racha, logros y tutorial
+- Logros de Inocentes, San Juan, Letras Galegas y Día de Galicia
+- Ticket con estadísticas y calendario por días
+- Guía interactiva con Polo
+
+**Corregido**
+
+- Batería: quieta ya no consume, animaciones en reposo
+- Sin solapes ni fantasmas al deslizar
+- Sin zoom y adaptada a cada móvil
+- Foto diminuta y botones cortados
+- Sliders del Experto sin toques al hacer scroll
+- Ajustes ya no resucita menús antiguos
+- Mosaicos usan todas tus fotos
+- Visor: selección, ZIP, favoritas y borrar
+- Nueva foto elige Galería o Cámara primero
+- Recap solo con botones, Cerrar al final
+
+### 🧲 v1.0
 
 **Nuevo**
 
@@ -79,11 +107,11 @@ Aquí vive la **web de Chupieditor** (las páginas que ves en [chupieditor.bofiu
 
 **Corregido**
 
-- Notificaciones con el icono de la cámara y permiso de verdad
+- Notificaciones con el icono de la cámara y permiso
 - Fuera el QR: todo viaja en archivos .chupi
 - Los .chupi se comparten como documento, también por WhatsApp
 - Rendimiento mejorado y Modo rendimiento en Ajustes
-- La prueba de notificación ahora llega de verdad al móvil
+- La prueba de notificación ahora llega al móvil
 - Archivos .chupi más claros si están dañados o son de otra versión
 - Deslizar la nevera funciona también empezando encima de una foto, y las 3 quedan mejor repartidas
 - El recap se puede cerrar con el botón de abajo

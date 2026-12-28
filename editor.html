@@ -1456,7 +1456,7 @@ try{
             <button class="mini-btn" id="btn-flip-y" type="button" aria-pressed="false">Voltear vertical</button>
             <button class="mini-btn" id="btn-frame-center" type="button">Centrar encuadre</button>
           </div>
-          <p class="hint">Encuadre manual de verdad: acerca y desplaza la foto dentro del fotograma, no solo la vista.</p>
+          <p class="hint">Encuadre manual: acerca y desplaza la foto dentro del fotograma, no solo la vista.</p>
         </div>
         <div class="group" id="group-doble">
           <h2><span class="n">05</span>Doble exposición</h2>
@@ -1505,7 +1505,7 @@ try{
           <div class="slider-row"><label for="s-posterize">Posterizar</label><input type="range" id="s-posterize" min="0" max="100" value="0"><output id="o-posterize">0</output></div>
           <div class="slider-row"><label for="s-solarize">Solarizar</label><input type="range" id="s-solarize" min="0" max="100" value="0"><output id="o-solarize">0</output></div>
           <p class="hint">Desvanecido levanta los negros como papel viejo; halos y reflejo imitan lente mala con flash; posterizar y solarizar son de cuarto oscuro experimental.</p>
-          <p class="hint" style="margin:.7rem 0 .3rem"><strong>Flash de verdad</strong></p>
+          <p class="hint" style="margin:.7rem 0 .3rem"><strong>Flash</strong></p>
           <div class="slider-row"><label for="s-flashAmt">Potencia flash</label><input type="range" id="s-flashAmt" min="0" max="100" value="25"><output id="o-flashAmt">25</output></div>
           <div class="slider-row"><label for="s-flashDist">Distancia</label><input type="range" id="s-flashDist" min="0" max="100" value="35"><output id="o-flashDist">35</output></div>
           <div class="row-wrap" style="margin-top:.4rem">
@@ -1516,7 +1516,7 @@ try{
         </div>
         <div class="group" id="group-texto">
           <h2><span class="n">08</span>Texto, pegatinas y marca</h2>
-          <input class="text-input" id="hand-text" type="text" placeholder="Texto a rotulador… (ej. Vigo, verano 26)" maxlength="60" style="width:100%">
+          <input class="text-input" id="hand-text" type="text" placeholder="Texto a rotulador… (ej. verano 26)" maxlength="60" style="width:100%">
           <div class="seg" data-setting="handPos" style="margin-top:.5rem">
             <button data-value="bottom" aria-pressed="true">Abajo</button>
             <button data-value="top" aria-pressed="false">Arriba</button>
@@ -1556,7 +1556,7 @@ try{
             <button class="mini-btn" id="btn-surprise" type="button">Sorpréndeme</button>
             <button class="mini-btn" id="btn-reset" type="button">↺ Restablecer look</button>
           </div>
-          <p class="hint">Mezcla película, grano, fuga, marco y fecha como una desechable de verdad: sin saber qué sale.</p>
+          <p class="hint">Mezcla película, grano, fuga, marco y fecha como una desechable clásica: sin saber qué sale.</p>
         </div>
         <div class="group" id="group-lote">
           <h2><span class="n">11</span>Lote: muchas de golpe</h2>
@@ -1587,7 +1587,7 @@ try{
             <button class="mini-btn" id="btn-carrete-undo" type="button" hidden>Quitar la última</button>
             <button class="mini-btn" id="btn-carrete-clear" type="button" hidden>Vaciar carrete</button>
           </div>
-          <p class="hint">Como una desechable de verdad: vas metiendo fotos (se quedan guardadas en este navegador aunque cierres la pestaña), no se ven hasta revelar, y al llevarlo al laboratorio salen todas de golpe con el look que tuviera el carrete al cargarlo. Al llegar a 27, toca revelar.</p>
+          <p class="hint">Como una desechable clásica: vas metiendo fotos (se quedan guardadas en este navegador aunque cierres la pestaña), no se ven hasta revelar, y al llevarlo al laboratorio salen todas de golpe con el look que tuviera el carrete al cargarlo. Al llegar a 27, toca revelar.</p>
         </div>
         <div class="group" id="group-historial">
           <h2><span class="n">13</span>Visor e historial</h2>
@@ -3890,7 +3890,7 @@ function setupMenu(){
      onSurfaceVariant,outlineVariant}) o con {light:{...},dark:{...}},
      o exponiendo window.__MATERIAL_YOU__ / AndroidMaterialYou.getColorsJson().
    - Sin eso, la paleta se genera desde una semilla (roja por defecto, como
-     la del móvil de Álvaro) con tonos oklch. No es su paleta exacta. */
+     la semilla por defecto) con tonos oklch. No es la paleta exacta del sistema. */
 var SEEDS={rojo:"#b83a5e",ambar:"#b26a00",azul:"#2456a6",
   verde:"#1d6f42",rosa:"#c2185b",morado:"#6a3ec9"};
 var NATIVE_VAR_MAP={"--bg":"surface","--bg2":"surfaceContainer",

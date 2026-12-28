@@ -36,7 +36,7 @@ Hacia dónde va Chupieditor, **sin fechas ni promesas**: cuando una cosa esté, 
 
 - [ ] 🔐 **Bloquear la app**: huella o PIN para abrir Chupieditor.
 - [ ] 📓 **Diario con fotos**: una entrada breve junto a la foto del día.
-- [ ] 🎵 **Musiquita de bienvenida**: la configuración inicial con su música, compuesta en casa. Pendiente de grabarla.
+- [ ] 🎵 **Musiquita de bienvenida**: la configuración inicial con su música.
 
 ## 🤔 En estudio
 
