@@ -34,7 +34,7 @@ Chupieditor es una cámara desechable para Android con una idea sencilla: haces 
 | 🧲 **La nevera** | Tu puerta con las fotos pegadas con imanes, lista para moverlas y mirarlas. |
 | 📷 **Cámara desechable** | Disparas y la foto espera en el carrete hasta que la revelas. |
 | 🧊 **El congelador** | Donde reposan las fotos que aún no quieres revelar. |
-| 🎞️ **12 películas** | Grano, color, fugas de luz y ese aire de carrete clásico, más la «Caducada de la semana». |
+| 🎞️ **16 películas** | Grano, color, fugas de luz y ese aire de carrete clásico, más la «Caducada de la semana». |
 | 🛠️ **Editor completo** | Ajustes finos en modo Experto, marcos —incluido «Fecha a mano»— y exportación a tu galería. |
 | 🔥 **Racha diaria** | Una foto al día para mantener la nevera viva, con sus widgets. |
 | 👥 **Álbumes y muros** | Compartidos sin cuentas: por código QR o con un archivo `.chupi`. |
